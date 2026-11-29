@@ -349,14 +349,14 @@ class Component extends DCLogic {
       const c1x = cx + 345 * Math.cos(a + 0.55), c1y = cy + 320 * Math.sin(a + 0.55);
       const c2x = cx + 215 * Math.cos(a2 - 0.35), c2y = cy + 230 * Math.sin(a2 - 0.35);
       const seg = Math.floor(t * 14) % 14;
-      fios.push({ seg, base: cores[[0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5][seg]], d: 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) });
+      fios.push({ g: [x1, y1, c1x, c1y, c2x, c2y, x2, y2], seg, base: cores[[0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5][seg]], d: 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) });
     }
     const pulsosBase = [];
     for (let k = 0; k < 80; k++) {
       const f = fios[Math.floor(rnd() * N)];
       pulsosBase.push({ d: f.d, seg: f.seg, dur: (0.7 + rnd() * 0.9).toFixed(2), atraso: (-rnd() * 2).toFixed(2) });
     }
-    const pulsosRota = fios.map((f) => ({ d: f.d, seg: f.seg, dur: (0.45 + rnd() * 0.35).toFixed(2), atraso: (-rnd() * 0.8).toFixed(2) }));
+    const pulsosRota = fios.map((f, i) => ({ i, d: f.d, seg: f.seg, dur: (0.45 + rnd() * 0.35).toFixed(2), atraso: (-rnd() * 0.8).toFixed(2) }));
     const espinhos = [];
     const M = 240;
     for (let j = 0; j < M; j++) {
@@ -423,12 +423,18 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
+    this.t0 = performance.now();
     const agendaAlvo = () => {
       this.timerAlvo = setTimeout(() => {
         if (this.proxAlvo && this.props.animar !== false) {
           const s = (this.state.slots || [null, null, null, null, null]).slice();
           const k = (this.cont = (this.cont || 0) + 1) % 5;
-          s[k] = Object.assign({}, this.proxAlvo, { v: s[k] ? s[k].v + 1 : 0 });
+          const fs = this.geo.fios, fi2 = Math.floor(Math.random() * fs.length), q = fs[fi2].g, u = 0.35 + Math.random() * 0.4;
+          const bz = (a, b, c, d) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
+          const lx = bz(q[0], q[2], q[4], q[6]), ly = bz(q[1], q[3], q[5], q[7]);
+          const rot = (((performance.now() - this.t0) / 160000) % 1) * Math.PI * 2;
+          const sx = 545 + (lx - 545) * Math.cos(rot) - (ly - 335) * Math.sin(rot), sy = 335 + (lx - 545) * Math.sin(rot) + (ly - 335) * Math.cos(rot);
+          s[k] = Object.assign({}, this.proxAlvo, { v: s[k] ? s[k].v + 1 : 0, fio: fi2, px: sx - 15, py: sy + 179, criado: Date.now() });
           this.setState({ slots: s });
         }
         agendaAlvo();
@@ -476,12 +482,15 @@ class Component extends DCLogic {
     const nomes = ['IKV360 CRM', 'InHire', 'GitHub', 'Microsoft 365', 'Busca na web', 'Estúdio', 'RD Station', 'Laborfit'];
     const sp = ['Comercial', 'RH', 'Tecnologia', 'Financeiro', 'Diretoria', 'Diretoria', 'Marketing', 'Operações'];
     const assuntosN = ['pipeline de vendas', 'recrutamento', 'código e projetos', 'contratos', 'pesquisa de mercado', 'apresentações', 'campanhas', 'saúde ocupacional'];
-    const fios = g.fios.map((f) => {
-      const on = anim && f.seg === at;
+    const agora = Date.now();
+    const acesos = new Set();
+    (this.state.slots || []).forEach((sl) => { if (sl && anim && agora - sl.criado < 2600) { [-1, 0, 1].forEach((d) => acesos.add((sl.fio + d + g.fios.length) % g.fios.length)); } });
+    const fios = g.fios.map((f, idx) => {
+      const on = acesos.has(idx);
       return { d: f.d, cor: on ? '#f4f4f1' : f.base, largura: on ? 1.4 : 1, opacidade: on ? 0.8 : 0.36 };
     });
-    const pulsos = !anim ? [] : g.pulsosBase.filter((p) => p.seg !== at).map((p) => ({ d: p.d, classe: 'pulso', cor: '#dfe4ff', largura: 1.8, dur: p.dur, atraso: p.atraso }))
-      .concat(g.pulsosRota.filter((p) => p.seg === at).map((p) => ({ d: p.d, classe: 'rota', cor: '#ffffff', largura: 2.6, dur: p.dur, atraso: p.atraso })));
+    const pulsos = !anim ? [] : g.pulsosBase.map((p) => ({ d: p.d, classe: 'pulso', cor: '#dfe4ff', largura: 1.8, dur: p.dur, atraso: p.atraso }))
+      .concat(g.pulsosRota.filter((p) => acesos.has(p.i)).map((p) => ({ d: p.d, classe: 'rota', cor: '#ffffff', largura: 2.6, dur: p.dur, atraso: p.atraso })));
     const chipNomes = ['ikv360.oportunidades', 'ikv360.contratos', 'inhire.vagas', 'github.prs', 'm365.email', 'm365.agenda', 'web.busca', 'estudio.slide', 'estudio.revisao', 'planilha.editar', 'agente.executar', 'rdstation.leads', 'laborfit.exames', 'documento.gerar'];
     const chipSeg = [0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5];
     const chips = chipNomes.map((n, i) => {
@@ -501,16 +510,16 @@ class Component extends DCLogic {
         cor: on ? '#ffffff' : '#c9ced9', peso: on ? 600 : 400, linha: on ? '#f4f4f1' : 'rgba(255,255,255,.35)', largura: on ? 2 : 1, ponto: on ? '#f4f4f1' : '#7a8cff', halo: on ? 9 : 0 };
     });
     const geo = (al) => {
-      const ax = 530 + 300 * al.raio * Math.cos(al.ang), ay = 514 + 285 * al.raio * Math.sin(al.ang);
-      const dirx = Math.cos(al.ang) >= 0 ? 1 : -1;
+      const ax = al.px, ay = al.py;
+      const dirx = ax >= 530 ? 1 : -1;
       const caixaW = 330;
       let bx = dirx > 0 ? ax + 110 : ax - 110 - caixaW;
       bx = Math.max(20, Math.min(1060 - caixaW - 10, bx));
-      const by = Math.max(70, Math.min(940, ay - 80 * (Math.sin(al.ang) >= 0 ? -1 : 1) - 28));
+      const by = Math.max(70, Math.min(940, ay - 80 * (ay >= 514 ? -1 : 1) - 28));
       const lx2 = dirx > 0 ? bx : bx + caixaW, ly2 = by + 28;
       return { tipo: al.tipo, l1: al.l1, l2: al.l2, classe: al.v % 2 ? 'pisB' : 'pisA', x: ax.toFixed(1), y: ay.toFixed(1), bx: bx.toFixed(1), by: by.toFixed(1), len: Math.hypot(lx2 - ax, ly2 - ay).toFixed(1), ang: (Math.atan2(ly2 - ay, lx2 - ax) * 180 / Math.PI).toFixed(1) };
     };
-    const alvos = anim ? (this.state.slots || []).filter(Boolean).map(geo) : [];
+    const alvos = anim ? (this.state.slots || []).filter((sl) => sl && sl.px != null).map(geo) : [];
     const lista = (it) => { const m = Math.max.apply(null, it.map((x) => x[1])); return it.map((x) => ({ nome: x[0], qtd: x[1], pct: Math.round((x[1] / m) * 100) })); };
     const ferr = [['consultar CRM', 402, 488], ['gerar apresentação', 96, 141], ['buscar na web', 150, 133], ['rodar agente', 61, 96], ['editar planilha', 70, 91], ['ler e-mail', 88, 74]];
     const maxF = 500;
