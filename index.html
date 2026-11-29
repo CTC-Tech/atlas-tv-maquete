@@ -41,6 +41,8 @@ a{color:#7a8cff}a:hover{color:#c7cdff}
 @keyframes cintilaF{0%,100%{opacity:.35}50%{opacity:1}}
 .deriva{animation:deriva 40s ease-in-out infinite alternate}
 .cintila{animation:cintilaF 4.5s ease-in-out infinite}
+.agulha{transition:transform .6s cubic-bezier(.33,0,.2,1),opacity .6s ease}
+.agulha line,.agulha circle{transition:stroke .6s ease,fill .6s ease,stroke-width .6s ease}
 .pisca{animation:pisca 1.4s ease-in-out infinite}
 .vidro{background:linear-gradient(160deg,rgba(60,66,84,.5),rgba(16,18,26,.6));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
 .pilula{background:rgba(24,26,36,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:999px}
@@ -102,8 +104,10 @@ html,body{margin:0;height:100%;background:#06070c;overflow:hidden}
 <ellipse cx="545" cy="335" rx="330" ry="315" fill="none" stroke="url(#atmo)" stroke-width="26" stroke-opacity="0.28" filter="url(#borrao)"></ellipse>
 <g class="giro">
 <sc-for list="{{espinhos}}" as="e" hint-placeholder-count="40">
-<line class="{{e.classe}}" x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" stroke="{{e.cor}}" stroke-width="{{e.largura}}" stroke-opacity="{{e.op}}" stroke-linecap="round"></line>
-<circle cx="{{e.x2}}" cy="{{e.y2}}" r="1.8" fill="{{e.cor}}"></circle>
+<g class="agulha" style="transform-origin: {{e.x1}}px {{e.y1}}px; transform: scale({{e.f}}); opacity: {{e.op}}">
+<line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" style="stroke: {{e.cor}}; stroke-width: {{e.largura}}px" vector-effect="non-scaling-stroke" stroke-linecap="round"></line>
+<circle cx="{{e.x2}}" cy="{{e.y2}}" r="1.8" style="fill: {{e.cor}}"></circle>
+</g>
 </sc-for>
 <sc-for list="{{fios}}" as="f" hint-placeholder-count="40">
 <path class="fio" d="{{f.d}}" stroke="{{f.cor}}" stroke-width="{{f.largura}}" stroke-opacity="{{f.opacidade}}" fill="none"></path>
@@ -596,10 +600,10 @@ class Component extends DCLogic {
         return g.espinhos.map((e) => {
           let hit = null, dmin = 9;
           vivos.forEach((v) => { const d = Math.abs(((e.ang - v.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); if (d < dmin) { dmin = d; hit = v; } });
-          const estica = (f) => ({ x2: (+e.x1 + (e.x2 - e.x1) * f).toFixed(1), y2: (+e.y1 + (e.y2 - e.y1) * f).toFixed(1) });
-          if (hit && dmin < 0.24) { const f = 1.9 - (dmin / 0.24) * 0.5; const p2 = estica(f); return { x1: e.x1, y1: e.y1, x2: p2.x2, y2: p2.y2, cor: hit.cor, largura: 2, op: 1, classe: hit.classe }; }
-          if (hit && dmin < 0.6) { const f = 0.35 + ((dmin - 0.24) / 0.36) * 0.65; const p2 = estica(f); return { x1: e.x1, y1: e.y1, x2: p2.x2, y2: p2.y2, cor: e.cor, largura: 1, op: 0.35, classe: '' }; }
-          return { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, cor: e.cor, largura: 1, op: 0.6, classe: '' };
+          const base = { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2 };
+          if (hit && dmin < 0.24) return Object.assign(base, { f: (1.9 - (dmin / 0.24) * 0.5).toFixed(2), cor: hit.cor, largura: 2, op: 1 });
+          if (hit && dmin < 0.6) return Object.assign(base, { f: (0.45 + ((dmin - 0.24) / 0.36) * 0.55).toFixed(2), cor: e.cor, largura: 1, op: 0.4 });
+          return Object.assign(base, { f: 1, cor: e.cor, largura: 1, op: 0.6 });
         });
       })(), pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
       pareto: g.pareto, paretoLinha: g.paretoLinha, tokbar: g.tokbar, tok1: g.tok1, tok2: g.tok2, tok3: g.tok3,
