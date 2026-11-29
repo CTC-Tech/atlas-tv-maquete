@@ -125,7 +125,7 @@ html,body{margin:0;height:100%;background:#06070c;overflow:hidden}
 <div style="position: absolute; left: 0; width: 1060px; top: 454px; display: flex; flex-direction: column; align-items: center; gap: 2px">
 <svg width="30" height="38" viewBox="0 -17 47 61" aria-hidden="true"><path fill="#7a8cff" fill-rule="evenodd" d="M23.5 0 L47 44 L0 44 Z M23.5 9 L5.5 39 L41.5 39 Z"></path><circle fill="#7a8cff" cx="23.5" cy="-9.5" r="3.5"></circle></svg>
 <span style="font-size: 15px; color: #a7adbb">interações hoje</span>
-<span style="font-family: Doto, monospace; font-weight: 900; font-size: 54px; line-height: 1; color: #f7f8fb">{{perguntas}}</span>
+<span style="font-family: Doto, monospace; font-weight: 900; font-size: {{tamNum}}px; line-height: 1; color: #f7f8fb; white-space: nowrap">{{perguntas}}</span>
 </div>
 <sc-for list="{{alvos}}" as="a" hint-placeholder-count="3">
 <div class="{{a.classe}}" style="position: absolute; left: 0; top: 0; width: 1060px; height: 100%; pointer-events: none">
@@ -592,6 +592,7 @@ class Component extends DCLogic {
     return {
       hora: p2(a.getHours()) + ':' + p2(a.getMinutes()) + ':' + p2(a.getSeconds()),
       perguntas: this.state.perguntas.toLocaleString('pt-BR'),
+      tamNum: (() => { const n = this.state.perguntas.toLocaleString('pt-BR').length; return n <= 5 ? 54 : n === 6 ? 46 : n === 7 ? 40 : 34; })(),
       zera: (() => { const m = new Date(a); m.setHours(24, 0, 0, 0); const f = Math.max(0, Math.floor((m - a) / 1000)); return 'desde 00h · zera em ' + p2(Math.floor(f / 3600)) + ':' + p2(Math.floor((f % 3600) / 60)) + ':' + p2(f % 60); })(),
       ativos: this.state.ativos,
       carga: this.state.carga,
