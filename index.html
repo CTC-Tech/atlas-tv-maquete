@@ -452,12 +452,24 @@ class Component extends DCLogic {
         if (this.proxAlvo && this.props.animar !== false) {
           const s = (this.state.slots || [null, null, null, null, null]).slice();
           const k = (this.cont = (this.cont || 0) + 1) % 5;
-          const fs = this.geo.fios, fi2 = Math.floor(Math.random() * fs.length), q = fs[fi2].g, u = 0.35 + Math.random() * 0.4;
-          const bz = (a, b, c, d) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
-          const lx = bz(q[0], q[2], q[4], q[6]), ly = bz(q[1], q[3], q[5], q[7]);
-          const rot = (((performance.now() - this.t0) / 160000) % 1) * Math.PI * 2;
-          const sx = 545 + (lx - 545) * Math.cos(rot) - (ly - 335) * Math.sin(rot), sy = 335 + (lx - 545) * Math.sin(rot) + (ly - 335) * Math.cos(rot);
-          s[k] = Object.assign({}, this.proxAlvo, { v: s[k] ? s[k].v + 1 : 0, fio: fi2, px: sx - 15, py: sy + 179, criado: Date.now() });
+          const fs = this.geo.fios, rot = (((performance.now() - this.t0) / 160000) % 1) * Math.PI * 2, agoraA = Date.now();
+          const caixaW = 330, caixaH = 56;
+          const ocupadas = s.filter((o) => o && o.bx0 != null && agoraA - o.criado < 2700);
+          let esc = null;
+          for (let tent = 0; tent < 40 && !esc; tent++) {
+            const fi2 = Math.floor(Math.random() * fs.length), q = fs[fi2].g, u = 0.35 + Math.random() * 0.4;
+            const bz = (a, b, c, d) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
+            const lx = bz(q[0], q[2], q[4], q[6]), ly = bz(q[1], q[3], q[5], q[7]);
+            const sx = 545 + (lx - 545) * Math.cos(rot) - (ly - 335) * Math.sin(rot), sy = 335 + (lx - 545) * Math.sin(rot) + (ly - 335) * Math.cos(rot);
+            const px = sx - 15, py = sy + 179, dirx = px >= 530 ? 1 : -1;
+            let bx0 = dirx > 0 ? px + 110 : px - 110 - caixaW;
+            bx0 = Math.max(20, Math.min(1060 - caixaW - 10, bx0));
+            const by0 = Math.max(70, Math.min(940, py - 80 * (py >= 514 ? -1 : 1) - 28));
+            const bate = ocupadas.some((o) => bx0 < o.bx0 + caixaW + 12 && o.bx0 < bx0 + caixaW + 12 && by0 < o.by0 + caixaH + 12 && o.by0 < by0 + caixaH + 12);
+            if (!bate) esc = { fio: fi2, px, py, bx0, by0 };
+          }
+          if (!esc) { agendaAlvo(); return; }
+          s[k] = Object.assign({}, this.proxAlvo, { v: s[k] ? s[k].v + 1 : 0, fio: esc.fio, px: esc.px, py: esc.py, bx0: esc.bx0, by0: esc.by0, criado: agoraA });
           const n = this.state.perguntas + 1;
           this.gravarContagem(n);
           this.setState({ slots: s, perguntas: n });
@@ -539,9 +551,9 @@ class Component extends DCLogic {
       const ax = al.px, ay = al.py;
       const dirx = ax >= 530 ? 1 : -1;
       const caixaW = 330;
-      let bx = dirx > 0 ? ax + 110 : ax - 110 - caixaW;
+      let bx = al.bx0 != null ? al.bx0 : (dirx > 0 ? ax + 110 : ax - 110 - caixaW);
       bx = Math.max(20, Math.min(1060 - caixaW - 10, bx));
-      const by = Math.max(70, Math.min(940, ay - 80 * (ay >= 514 ? -1 : 1) - 28));
+      const by = al.by0 != null ? al.by0 : Math.max(70, Math.min(940, ay - 80 * (ay >= 514 ? -1 : 1) - 28));
       const lx2 = dirx > 0 ? bx : bx + caixaW, ly2 = by + 28;
       return { cor: al.cor || '#f4f4f1', tipo: al.tipo, l1: al.l1, l2: al.l2, classe: al.v % 2 ? 'pisB' : 'pisA', x: ax.toFixed(1), y: ay.toFixed(1), bx: bx.toFixed(1), by: by.toFixed(1), len: Math.hypot(lx2 - ax, ly2 - ay).toFixed(1), ang: (Math.atan2(ly2 - ay, lx2 - ax) * 180 / Math.PI).toFixed(1) };
     };
@@ -582,10 +594,12 @@ class Component extends DCLogic {
       espinhos: (() => {
         const vivos = (this.state.slots || []).filter((sl) => sl && sl.fio != null && anim && agora - sl.criado < 2600).map((sl) => { const q = g.fios[sl.fio].g; return { ang: Math.atan2(q[1] - 335, q[0] - 545), cor: sl.cor || '#f4f4f1', classe: sl.v % 2 ? 'pisB' : 'pisA' }; });
         return g.espinhos.map((e) => {
-          const hit = vivos.find((v) => { let d = Math.abs(((e.ang - v.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); return d < 0.24; });
-          if (!hit) return { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, cor: e.cor, largura: 1, op: 0.6, classe: '' };
-          const x2 = (+e.x1 + (e.x2 - e.x1) * 1.9).toFixed(1), y2 = (+e.y1 + (e.y2 - e.y1) * 1.9).toFixed(1);
-          return { x1: e.x1, y1: e.y1, x2, y2, cor: hit.cor, largura: 2, op: 1, classe: hit.classe };
+          let hit = null, dmin = 9;
+          vivos.forEach((v) => { const d = Math.abs(((e.ang - v.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); if (d < dmin) { dmin = d; hit = v; } });
+          const estica = (f) => ({ x2: (+e.x1 + (e.x2 - e.x1) * f).toFixed(1), y2: (+e.y1 + (e.y2 - e.y1) * f).toFixed(1) });
+          if (hit && dmin < 0.24) { const f = 1.9 - (dmin / 0.24) * 0.5; const p2 = estica(f); return { x1: e.x1, y1: e.y1, x2: p2.x2, y2: p2.y2, cor: hit.cor, largura: 2, op: 1, classe: hit.classe }; }
+          if (hit && dmin < 0.6) { const f = 0.35 + ((dmin - 0.24) / 0.36) * 0.65; const p2 = estica(f); return { x1: e.x1, y1: e.y1, x2: p2.x2, y2: p2.y2, cor: e.cor, largura: 1, op: 0.35, classe: '' }; }
+          return { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, cor: e.cor, largura: 1, op: 0.6, classe: '' };
         });
       })(), pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
       pareto: g.pareto, paretoLinha: g.paretoLinha, tokbar: g.tokbar, tok1: g.tok1, tok2: g.tok2, tok3: g.tok3,
