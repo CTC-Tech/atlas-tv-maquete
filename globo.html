@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas — painel da TV (maquete)</title>
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;family=Doto:wght@800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06070c}
+a{color:#7a8cff}a:hover{color:#c7cdff}
+@keyframes giro{to{transform:rotate(360deg)}}
+@keyframes corre{from{stroke-dashoffset:110}to{stroke-dashoffset:0}}
+@keyframes pisca{0%,100%{opacity:1}50%{opacity:.35}}
+.giro{transform-origin:545px 335px;animation:giro 160s linear infinite}
+.pulso{stroke-dasharray:8 100;animation-name:corre;animation-timing-function:cubic-bezier(.45,0,.55,1);animation-iteration-count:infinite}
+.rota{stroke-dasharray:14 100;animation-name:corre;animation-timing-function:cubic-bezier(.45,0,.55,1);animation-iteration-count:infinite}
+.fio{transition:stroke .35s ease,stroke-opacity .35s ease}
+.troca{transition:all .35s cubic-bezier(.45,0,.55,1)}
+.contra{transform-box:fill-box;transform-origin:center;animation:giro 160s linear infinite reverse}
+@keyframes correr{to{transform:translateX(-50%)}}
+.corrida{animation:correr 30s linear infinite}
+@keyframes varrer{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(210px);opacity:0}}
+@keyframes ondaT{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.varre{animation:varrer 3.2s cubic-bezier(.45,0,.55,1) infinite}
+.ondaTri{transform-box:fill-box;transform-origin:center;animation:ondaT 2.6s ease-out infinite}
+.ondaPonto{transform-box:fill-box;transform-origin:center;animation:ondaT 1.6s ease-out infinite}
+.giroLento{transform-origin:545px 318px;animation:giro 90s linear infinite reverse}
+@keyframes neuro{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.6)}}
+.neuronio{transform-box:fill-box;transform-origin:center;animation:neuro 1.4s ease-in-out infinite}
+@keyframes miraGira{to{transform:rotate(360deg)}}
+.mira{border-style:dashed!important;animation:miraGira 3s linear infinite}
+.miraOnda{animation:ondaT 1.2s ease-out infinite}
+@keyframes piscaA{0%{opacity:0}4%{opacity:1}8%{opacity:.15}12%{opacity:1}16%{opacity:.35}20%{opacity:1}70%{opacity:1}100%{opacity:0}}
+@keyframes piscaB{0%{opacity:0}4%{opacity:1}8%{opacity:.15}12%{opacity:1}16%{opacity:.35}20%{opacity:1}70%{opacity:1}100%{opacity:0}}
+.pisA{animation:piscaA 2.6s linear forwards}
+.pisB{animation:piscaB 2.6s linear forwards}
+@keyframes deriva{0%{transform:translate(0,0)}100%{transform:translate(-24px,14px)}}
+@keyframes cintilaF{0%,100%{opacity:.35}50%{opacity:1}}
+.deriva{animation:deriva 40s ease-in-out infinite alternate}
+.cintila{animation:cintilaF 4.5s ease-in-out infinite}
+.pisca{animation:pisca 1.4s ease-in-out infinite}
+.vidro{background:linear-gradient(160deg,rgba(60,66,84,.5),rgba(16,18,26,.6));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.pilula{background:rgba(24,26,36,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:999px}
+.rotulo{font-size:14px;color:#a7adbb}</style>
+
+<style>
+html,body{margin:0;height:100%;background:#06070c;overflow:hidden}
+#raiz{position:absolute;width:1920px;height:1080px;transform-origin:0 0}
+</style>
+<script src="https://unpkg.com/idiomorph@0.3.0/dist/idiomorph.js"></script>
+</head>
+<body>
+<div id="raiz"></div>
+<template id="modelo">
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 26px 32px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 30% 0%, #121731 0%, #06070c 55%), #06070c; color: #f1f3f8; font-family: Jost, system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden">
+<div style="position: absolute; inset: 0; background-image: radial-gradient(rgba(199,205,255,.07) 1px, transparent 1.4px); background-size: 34px 34px"></div>
+</div>
+
+
+
+<div style="flex: 1; display: flex; gap: 14px; min-height: 0">
+
+<section style="width: 1060px; flex-shrink: 0; position: relative; overflow: visible; z-index: 0">
+<div style="position: absolute; left: -200px; top: -120px; width: 1500px; height: 1300px; background: radial-gradient(circle at 42% 46%, rgba(39,66,232,.15) 0%, rgba(11,12,20,0) 55%); pointer-events: none"></div>
+<div style="position: absolute; left: 26px; top: 24px; display: flex; align-items: center; gap: 14px; z-index: 2">
+<img src="logo-atlas.png" alt="Atlas" style="height: 80px; width: auto; display: block">
+</div>
+<canvas id="globo" width="2120" height="2056" style="position: absolute; left: 0; top: 0; width: 1060px; height: 1028px"></canvas>
+<div style="position: absolute; left: 0; width: 1060px; top: 454px; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<svg width="30" height="38" viewBox="0 -17 47 61" aria-hidden="true"><path fill="#7a8cff" fill-rule="evenodd" d="M23.5 0 L47 44 L0 44 Z M23.5 9 L5.5 39 L41.5 39 Z"></path><circle fill="#7a8cff" cx="23.5" cy="-9.5" r="3.5"></circle></svg>
+<span style="font-size: 15px; color: #a7adbb">interações hoje</span>
+<span style="font-family: Doto, monospace; font-weight: 900; font-size: 54px; line-height: 1; color: #f7f8fb">{{perguntas}}</span>
+</div>
+<sc-for list="{{alvos}}" as="a" hint-placeholder-count="3">
+<div class="{{a.classe}}" style="position: absolute; left: 0; top: 0; width: 1060px; height: 100%; pointer-events: none">
+<div style="position: absolute; left: {{a.bx}}px; top: {{a.by}}px; z-index: 3; border: 1.5px solid {{a.cor}}; background: rgba(11,12,20,.86); padding: 8px 12px; width: 330px; height: 56px; box-sizing: border-box; justify-content: center; overflow: hidden; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; box-shadow: 0 0 26px {{a.cor}}55">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; overflow: hidden; text-overflow: ellipsis; font-weight: 700; letter-spacing: 0.04em; color: #ffffff"><span style="color: {{a.cor}}">{{a.tipo}}</span> | {{a.l1}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; overflow: hidden; text-overflow: ellipsis; color: #c7cdff">{{a.l2}}</span>
+</div>
+</div>
+</sc-for>
+</section>
+
+<div style="flex: 1; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr 1.15fr 1.15fr 0.85fr 1.35fr; gap: 14px; min-width: 0; min-height: 0">
+
+<section class="vidro" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">Carga <span class="rotulo">últimos 60 s</span></span><span style="font-size: 22px">{{carga}}<span class="rotulo"> /5 min</span></span></div>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 2px; min-height: 0">
+<sc-for list="{{batimento}}" as="b" hint-placeholder-count="60">
+<div style="flex: 1; height: {{b.h}}%; background: {{b.cor}}; border-radius: 3px 3px 1px 1px"></div>
+</sc-for>
+</div>
+</section>
+
+<section class="vidro" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden">
+<span style="font-size: 17px">Assuntos <span class="rotulo">24 h</span></span>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
+<sc-for list="{{assuntos}}" as="a" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 140px; white-space: nowrap; overflow: hidden; color: #d3d7e0">{{a.nome}}</span><div style="flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08)"><div style="width: {{a.pct}}%; height: 8px; border-radius: 4px; background: {{a.cor}}"></div></div><span style="width: 34px; text-align: right">{{a.qtd}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section class="vidro" style="padding: 16px 18px; display: flex; align-items: center; gap: 12px; min-height: 0; overflow: hidden">
+<div style="flex-shrink: 0; position: relative; width: 150px; height: 150px">
+<svg width="150" height="150" viewBox="-80 -80 160 160" aria-hidden="true">
+<sc-for list="{{medidor}}" as="t" hint-placeholder-count="60">
+<line x1="{{t.x1}}" y1="{{t.y1}}" x2="{{t.x2}}" y2="{{t.y2}}" stroke="{{t.cor}}" stroke-width="2" stroke-linecap="round"></line>
+</sc-for>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 34px; line-height: 1">71<span style="font-size: 14px; color: #a7adbb">%</span></span><span class="rotulo" style="font-size: 12px">Haiku</span></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span style="font-size: 17px">Modelos</span>
+<span><span style="color: #7a8cff">●</span> Haiku · conversa <span style="float: right">71%</span></span>
+<span><span style="color: #c7cdff">●</span> Luna · páginas <span style="float: right">22%</span></span>
+<span><span style="color: #f4f4f1">●</span> Sonnet · escalada <span style="float: right">7%</span></span>
+</div>
+</section>
+
+<section class="vidro" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden">
+<span style="font-size: 17px">Telemetria</span>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: space-between; gap: 8px 16px">
+<sc-for list="{{numeros}}" as="n" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 6px">
+<div style="display: flex; flex-direction: column"><span style="font-size: 22px; line-height: 1.1">{{n.valor}}<span style="font-size: 12px; color: #a7adbb"> {{n.unidade}}</span></span><span style="font-size: 12px; color: #a7adbb">{{n.rotulo}}</span></div>
+<svg width="46" height="18" viewBox="0 0 46 18" aria-hidden="true"><polyline points="{{n.linha}}" stroke="{{n.cor}}" stroke-width="1.6" fill="none"></polyline></svg>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="vidro" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden">
+<span style="font-size: 17px">Fila ao vivo</span>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
+<sc-for list="{{eventos}}" as="e" hint-placeholder-count="6">
+<div style="display: flex; gap: 8px; align-items: center; white-space: nowrap; font-size: 13px">
+<span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center">
+<sc-if value="{{e.anthropic}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" role="img" aria-label="Anthropic"><path fill="#D4551A" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"></path></svg></sc-if>
+<sc-if value="{{e.openai}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" role="img" aria-label="OpenAI"><path fill="#f1f3f8" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"></path></svg></sc-if>
+</span>
+<span style="width: 50px; color: #c9ced9">{{e.modelo}}</span><span style="color: #8a91a1">{{e.hora}}</span><span style="color: #e5e8ef; overflow: hidden; text-overflow: ellipsis">{{e.ferramenta}}</span><span style="margin-left: auto; border-radius: 999px; padding: 2px 10px; font-size: 12px; background: {{e.fundo}}; color: {{e.cor}}">{{e.estado}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section class="vidro" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden">
+<span style="font-size: 17px">Interações por space</span>
+<div style="flex: 1; display: flex; align-items: center; gap: 12px; min-height: 0">
+<svg width="130" height="130" viewBox="-80 -80 160 160" aria-hidden="true" style="flex-shrink: 0">
+<sc-for list="{{fatias}}" as="s" hint-placeholder-count="9">
+<path d="{{s.d}}" fill="{{s.cor}}" stroke="#0b0d14" stroke-width="2.5" stroke-linejoin="round"></path>
+</sc-for>
+<text x="0" y="6" text-anchor="middle" fill="#f1f3f8" font-size="18" font-family="Jost, sans-serif">9</text>
+</svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 5px; font-size: 13px">
+<sc-for list="{{topSpaces}}" as="t" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between"><span><span style="color: {{t.cor}}">●</span> {{t.nome}}</span><span style="color: #c9ced9">{{t.qtd}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="vidro" style="grid-column: span 2; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">Fluxo de tokens</span><span style="font-size: 18px">1,24 M<span class="rotulo"> /min</span></span></div>
+<div style="flex: 1; min-height: 0; overflow: hidden; position: relative">
+<svg class="corrida" width="200%" height="100%" viewBox="0 0 1068 150" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<path d="{{tok1}}" stroke="#7a8cff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok1}}" transform="translate(534 0)" stroke="#7a8cff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{tok2}}" stroke="#a3afff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok2}}" transform="translate(534 0)" stroke="#a3afff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{tok3}}" stroke="#f4f4f1" stroke-opacity="0.7" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok3}}" transform="translate(534 0)" stroke="#f4f4f1" stroke-opacity="0.7" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</section>
+
+<section class="vidro" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden">
+<span style="font-size: 17px">Ferramentas <span class="rotulo">ontem ○ hoje ●</span></span>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
+<sc-for list="{{halteres}}" as="h" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+<span style="width: 118px; white-space: nowrap; overflow: hidden; color: #d3d7e0">{{h.nome}}</span>
+<div style="flex: 1; position: relative; height: 12px">
+<div style="position: absolute; top: 5px; left: 0; right: 0; height: 2px; border-radius: 2px; background: rgba(255,255,255,.08)"></div>
+<div style="position: absolute; top: 5px; left: {{h.min}}%; width: {{h.vao}}%; height: 2px; background: rgba(255,255,255,.4)"></div>
+<span style="position: absolute; top: 1px; left: {{h.ontem}}%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 1.5px solid #a7adbb"></span>
+<span style="position: absolute; top: 1px; left: {{h.hoje}}%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: {{h.cor}}"></span>
+</div>
+<span style="width: 40px; text-align: right; color: {{h.cor}}">{{h.delta}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="border-radius: 26px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; background: linear-gradient(165deg, rgba(14,20,62,.96) 0%, rgba(24,38,130,.88) 60%, rgba(52,72,190,.82) 100%); border: 1px solid rgba(255,255,255,.14)">
+<span style="font-size: 17px">Tempo de resposta <span style="color: #dfe4ff; font-size: 14px">mediana</span></span>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 46px; line-height: 1">2,4</span><span style="font-size: 18px; color: #dfe4ff">s</span><span style="margin-left: auto; font-size: 13px; color: #dfe4ff; text-align: right">p95 6,1 s<br>65% abaixo de 2 s</span></div>
+<div style="flex: 1; min-height: 0">
+<svg width="100%" height="100%" viewBox="0 0 334 160" preserveAspectRatio="none" aria-hidden="true">
+<sc-for list="{{pareto}}" as="b" hint-placeholder-count="8">
+<rect x="{{b.x}}" y="{{b.y}}" width="30" height="{{b.h}}" rx="4" fill="{{b.cor}}"></rect>
+</sc-for>
+<polyline points="{{paretoLinha}}" stroke="#ffffff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></polyline>
+</svg>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #dfe4ff"><span>&lt;1s</span><span>2s</span><span>4s</span><span>8s</span><span>&gt;15s</span></div>
+</section>
+
+</div>
+</div>
+
+</div>
+</template>
+<script>
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); agendar(); }
+  forceUpdate() { agendar(); }
+}
+const VAZIOS = new Set(['img', 'br', 'hr', 'input', 'meta', 'link']);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function valor(expr, esc0) {
+  const e = expr.trim();
+  if (e === 'true') return true;
+  if (e === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(e)) return Number(e);
+  return e.split('.').reduce((o, k) => (o == null ? undefined : o[k]), esc0);
+}
+function interp(txt, esc0) {
+  return txt.replace(/\{\{([^}]+)\}\}/g, (_, x) => { const v = valor(x, esc0); return v == null ? '' : String(v); });
+}
+function montar(no, esc0) {
+  if (no.nodeType === 3) return esc(interp(no.nodeValue, esc0));
+  if (no.nodeType !== 1) return '';
+  const tag = no.localName;
+  const filhos = (e) => Array.from(no.childNodes).map((c) => montar(c, e)).join('');
+  if (tag === 'sc-for') {
+    const lista = valor((no.getAttribute('list') || '').replace(/[{}]/g, ''), esc0) || [];
+    const como = no.getAttribute('as') || 'item';
+    return lista.map((it, i) => filhos(Object.assign({}, esc0, { [como]: it, $index: i }))).join('');
+  }
+  if (tag === 'sc-if') {
+    return valor((no.getAttribute('value') || '').replace(/[{}]/g, ''), esc0) ? filhos(esc0) : '';
+  }
+  let attrs = '';
+  for (const a of Array.from(no.attributes)) {
+    if (a.name.startsWith('hint-')) continue;
+    attrs += ' ' + a.name + '="' + esc(interp(a.value, esc0)) + '"';
+  }
+  if (VAZIOS.has(tag)) return '<' + tag + attrs + '>';
+  return '<' + tag + attrs + '>' + filhos(esc0) + '</' + tag + '>';
+}
+let pendente = false;
+function agendar() { if (pendente) return; pendente = true; requestAnimationFrame(desenhar); }
+let comp, raizModelo;
+function desenhar() {
+  pendente = false;
+  const vals = comp.renderVals();
+  const html = Array.from(raizModelo.childNodes).map((c) => montar(c, vals)).join('');
+  const alvo = document.getElementById('raiz');
+  if (!alvo.firstChild) alvo.innerHTML = html;
+  else Idiomorph.morph(alvo, html, { morphStyle: 'innerHTML' });
+}
+function encaixar() {
+  const tela = document.getElementById('raiz');
+  const k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  tela.style.transform = 'scale(' + k + ')';
+  tela.style.left = ((window.innerWidth - 1920 * k) / 2) + 'px';
+  tela.style.top = ((window.innerHeight - 1080 * k) / 2) + 'px';
+}
+window.addEventListener('resize', encaixar);
+window.addEventListener('DOMContentLoaded', () => {
+  raizModelo = document.getElementById('modelo').content;
+  comp = new Component({});
+  encaixar();
+  desenhar();
+  if (comp.componentDidMount) comp.componentDidMount();
+});
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let s = 7;
+    const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    const cx = 545, cy = 335;
+    const cores = ['#7a8cff', '#3ee6d1', '#9b8cff', '#5aa9ff', '#4d63f0', '#f5b445', '#ff7ab6', '#5ee3a1'];
+    const fios = [];
+    const N = 150;
+    for (let i = 0; i < N; i++) {
+      const t = i / N + rnd() * 0.004;
+      const a = t * Math.PI * 2;
+      const a2 = a + 1.15 + rnd() * 0.35;
+      const r1x = 300 + rnd() * 18, r1y = 285 + rnd() * 18;
+      const x1 = cx + r1x * Math.cos(a), y1 = cy + r1y * Math.sin(a);
+      const x2 = cx + 120 * Math.cos(a2), y2 = cy + 134 * Math.sin(a2);
+      const c1x = cx + 345 * Math.cos(a + 0.55), c1y = cy + 320 * Math.sin(a + 0.55);
+      const c2x = cx + 215 * Math.cos(a2 - 0.35), c2y = cy + 230 * Math.sin(a2 - 0.35);
+      const seg = Math.floor(t * 14) % 14;
+      fios.push({ g: [x1, y1, c1x, c1y, c2x, c2y, x2, y2], seg, base: cores[[0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5][seg]], d: 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) });
+    }
+    const pulsosBase = [];
+    for (let k = 0; k < 80; k++) {
+      const f = fios[Math.floor(rnd() * N)];
+      pulsosBase.push({ d: f.d, seg: f.seg, dur: (0.7 + rnd() * 0.9).toFixed(2), atraso: (-rnd() * 2).toFixed(2) });
+    }
+    const pulsosRota = fios.map((f, i) => ({ i, d: f.d, seg: f.seg, dur: (0.45 + rnd() * 0.35).toFixed(2), atraso: (-rnd() * 0.8).toFixed(2) }));
+    const espinhos = [];
+    const M = 240;
+    for (let j = 0; j < M; j++) {
+      const a = (j / M) * Math.PI * 2 + rnd() * 0.01;
+      const ex = Math.cos(a), ey = Math.sin(a);
+      const x1 = cx + 318 * ex, y1 = cy + 302 * ey;
+      const len = 10 + Math.pow(rnd(), 1.6) * 62;
+      const laranja = a > 2.2 && a < 4.0;
+      espinhos.push({ x1: x1.toFixed(1), y1: y1.toFixed(1), x2: (x1 + len * ex).toFixed(1), y2: (y1 + len * ey).toFixed(1), cor: laranja ? '#7a8cff' : '#eef1f7' });
+    }
+    const pontos = [];
+    for (let k = 0; k < 10; k++) {
+      const a = rnd() * Math.PI * 2, r = 0.55 + rnd() * 0.4;
+      pontos.push({ x: (cx + 300 * r * Math.cos(a)).toFixed(1), y: (cy + 285 * r * Math.sin(a)).toFixed(1) });
+    }
+    const serie = (n, amp, fase, base, alt) => {
+      let d = '';
+      for (let i = 0; i <= n; i++) {
+        const x = (i / n) * 534;
+        const y = base + amp * Math.sin(i / 6 + fase) + amp * 0.5 * Math.sin(i / 2.3 + fase * 2) + (rnd() - 0.5) * alt;
+        d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      return d;
+    };
+    const medidor = [];
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+      const longo = i % 5 === 0, r1 = longo ? 58 : 63, r2 = 72;
+      const f = i / 60;
+      const cor = f < 0.71 ? '#7a8cff' : f < 0.93 ? '#c7cdff' : '#f4f4f1';
+      medidor.push({ x1: (r1 * Math.cos(a)).toFixed(1), y1: (r1 * Math.sin(a)).toFixed(1), x2: (r2 * Math.cos(a)).toFixed(1), y2: (r2 * Math.sin(a)).toFixed(1), cor });
+    }
+    const spaces = [['Comercial', 412, '#7a8cff'], ['Diretoria', 188, '#8e9cff'], ['RH', 156, '#a3afff'], ['Tecnologia', 141, '#b5bfff'], ['Financeiro', 120, '#c7cdff'], ['Marketing', 98, '#5f72f2'], ['Operações', 84, '#4d63f0'], ['Jurídico', 52, '#3b52d9'], ['CTC Geral', 33, '#2742e8']];
+    const maxS = 412, fatias = [];
+    spaces.forEach((sp, i) => {
+      const a0 = (i / spaces.length) * Math.PI * 2 - Math.PI / 2 + 0.03;
+      const a1 = ((i + 1) / spaces.length) * Math.PI * 2 - Math.PI / 2 - 0.03;
+      const r = 32 + (sp[1] / maxS) * 44, r0 = 26;
+      const p = (rr, aa) => (rr * Math.cos(aa)).toFixed(1) + ' ' + (rr * Math.sin(aa)).toFixed(1);
+      fatias.push({ d: 'M' + p(r0, a0) + ' L' + p(r, a0) + ' A' + r + ' ' + r + ' 0 0 1 ' + p(r, a1) + ' L' + p(r0, a1) + ' A' + r0 + ' ' + r0 + ' 0 0 0 ' + p(r0, a0) + ' Z', cor: sp[2] });
+    });
+    const topSpaces = spaces.slice(0, 5).map((sp) => ({ nome: sp[0], qtd: sp[1], cor: sp[2] }));
+    const pv = [38, 27, 14, 8, 5, 4, 2, 2];
+    let acc = 0;
+    const pareto = pv.map((v, i) => { const h = Math.round(v * 3.6); return { x: 10 + i * 40, y: 150 - h, h, cor: i === 0 ? '#ffffff' : 'rgba(255,255,255,.45)' }; });
+    const paretoLinha = pv.map((v, i) => { acc += v; return (25 + i * 40) + ',' + (150 - acc * 1.4).toFixed(1); }).join(' ');
+    const linha = () => Array.from({ length: 10 }, (_, i) => (i * 5).toFixed(1) + ',' + (3 + rnd() * 12).toFixed(1)).join(' ');
+    const umaVolta = Array.from({ length: 60 }, (_, i) => { const base = 0.55 + 0.35 * Math.sin(i / 4.7) + (rnd() - 0.5) * 0.25; const c = Math.max(8, Math.round(base * 52)); const p = Math.max(4, Math.round((0.5 + 0.4 * Math.sin(i / 3.1 + 1)) * 24)); const a = Math.max(3, Math.round((0.4 + 0.5 * rnd()) * 16)); return { c, p, a }; });
+    const ciclo = (amp, fase, base) => { let d = ""; for (let i = 0; i <= 120; i++) { const u = (i / 120) * Math.PI * 2; const y = base + amp * Math.sin(3 * u + fase) + amp * 0.45 * Math.sin(7 * u + fase * 2) + amp * 0.25 * Math.sin(13 * u + fase * 3); d += (i ? " L" : "M") + ((i / 120) * 534).toFixed(1) + " " + y.toFixed(1); } return d; };
+    const tokbar = umaVolta.concat(umaVolta);
+    let sF = 97;
+    const rF = () => { sF = (sF * 16807) % 2147483647; return sF / 2147483647; };
+    const redeNos = [];
+    for (let k = 0; k < 46; k++) redeNos.push({ x: Math.round(rF() * 1920), y: Math.round(rF() * 1080), r: (1 + rF() * 1.8).toFixed(1), op: (0.35 + rF() * 0.4).toFixed(2), atraso: (-rF() * 4.5).toFixed(2) });
+    const rede = [];
+    redeNos.forEach((a, i) => {
+      const viz = redeNos.map((b, j) => ({ j, d: Math.hypot(a.x - b.x, a.y - b.y) })).filter((v) => v.j > i && v.d < 260).sort((p, q) => p.d - q.d).slice(0, 2);
+      viz.forEach((v) => { const b = redeNos[v.j]; rede.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, op: (0.12 + (1 - v.d / 260) * 0.14).toFixed(3) }); });
+    });
+    const redePulsos = rede.filter((_, i) => i % 5 === 0).slice(0, 9).map((r) => ({ x1: r.x1, y1: r.y1, x2: r.x2, y2: r.y2, dur: (3.5 + rF() * 3).toFixed(2), atraso: (-rF() * 5).toFixed(2) }));
+    this.geo = { rede, redePulsos, redeNos, fios, tokbar, pulsosBase, pulsosRota, espinhos, pontos, medidor, fatias, topSpaces, pareto, paretoLinha, linhas: Array.from({ length: 6 }, linha), tok1: ciclo(18, 0, 40), tok2: ciclo(14, 1.4, 80), tok3: ciclo(10, 2.6, 118) };
+    this.state = {
+      agora: new Date(), ativo: 0, integ: 0, perguntas: this.lerContagem(), dia: new Date().toDateString(), ativos: 37, carga: 46,
+      qtd: [488, 61, 74, 212, 133, 141, 39, 22],
+      batimento: Array.from({ length: 60 }, () => Math.round(20 + rnd() * 75)),
+      eventos: [
+        { hora: '10:42:07', ferramenta: 'ikv360.oportunidades', estado: 'ok 1,8 s', tipo: 0 },
+        { hora: '10:42:05', ferramenta: 'estudio.slide', estado: 'revisado', tipo: 0 },
+        { hora: '10:42:01', ferramenta: 'web.busca', estado: 'ok 2,9 s', tipo: 0 },
+        { hora: '10:41:58', ferramenta: 'conversa.escalada', estado: 'Sonnet', tipo: 1 },
+        { hora: '10:41:55', ferramenta: 'inhire.vagas', estado: 'ok 1,1 s', tipo: 0 },
+        { hora: '10:41:52', ferramenta: 'dlp.mascara', estado: '3 dados', tipo: 2 }
+      ]
+    };
+  }
+  lerContagem() {
+    try { return Number(localStorage.getItem('atlas-tv-interacoes-' + new Date().toDateString())) || 0; } catch (e) { return 0; }
+  }
+  gravarContagem(n) {
+    try { localStorage.setItem('atlas-tv-interacoes-' + new Date().toDateString(), String(n)); } catch (e) { /* sem armazenamento: conta só nesta sessão */ }
+  }
+  componentDidMount() {
+    this.t0 = performance.now();
+    const cv = document.getElementById('globo');
+    const ctx = cv.getContext('2d');
+    ctx.scale(2, 2);
+    const t0 = performance.now(), R = 330, CX = 530, CY = 514, TILT = 0.32, VEL = 0.10;
+    const coresB = ['#7a8cff', '#3ee6d1', '#9b8cff', '#5aa9ff', '#4d63f0', '#f5b445', '#ff7ab6', '#5ee3a1'];
+    const segCor = [0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5];
+    const G = {
+      rot: () => ((performance.now() - t0) / 1000) * VEL,
+      proj: (th, ph, rot) => {
+        const x = Math.cos(ph) * Math.sin(th + rot), y = Math.sin(ph), z = Math.cos(ph) * Math.cos(th + rot);
+        const y2 = y * Math.cos(TILT) - z * Math.sin(TILT), z2 = y * Math.sin(TILT) + z * Math.cos(TILT);
+        return { x: CX + R * x, y: CY - R * y2, z: z2 };
+      }
+    };
+    this.globo = G;
+    const linhas = [];
+    for (let b = 0; b < 14; b++) for (let j = 0; j < 3; j++) linhas.push({ b, th: ((b + (j + 0.5) / 3) / 14) * Math.PI * 2 });
+    const lats = [];
+    for (let d = -78; d <= 78; d += 6) lats.push((d * Math.PI) / 180);
+    const quadro = () => {
+      const rot = G.rot(), agora = Date.now(), ms = performance.now();
+      ctx.clearRect(0, 0, 1060, 1028);
+      const aura = ctx.createRadialGradient(CX, CY, R * 0.2, CX, CY, R * 1.3);
+      aura.addColorStop(0, 'rgba(39,66,232,0.10)'); aura.addColorStop(1, 'rgba(39,66,232,0)');
+      ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(CX, CY, R * 1.3, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(199,205,255,0.16)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(CX, CY, R + 6, 0, 7); ctx.stroke();
+      ctx.save(); ctx.translate(CX, CY); ctx.rotate(-0.18);
+      ctx.strokeStyle = 'rgba(199,205,255,0.22)'; ctx.setLineDash([2, 7]); ctx.beginPath(); ctx.ellipse(0, 0, R * 1.28, R * 0.34, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      for (let k2 = 0; k2 < 72; k2++) { const a2 = (k2 / 72) * Math.PI * 2 + rot * 0.7; const ex = R * 1.28 * Math.cos(a2), ey = R * 0.34 * Math.sin(a2); const fr = Math.sin(a2) > 0; ctx.globalAlpha = fr ? 0.55 : 0.18; ctx.fillStyle = k2 % 6 === 0 ? '#f4f4f1' : '#7a8cff'; ctx.beginPath(); ctx.arc(ex, ey, k2 % 6 === 0 ? 2.4 : 1.3, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1; ctx.restore();
+      const ativos = (this.state.slots || []).filter((s2) => s2 && s2.th != null && agora - s2.criado < 2600);
+      const acesas = {};
+      ativos.forEach((s2) => { acesas[s2.band] = s2.cor || "#f4f4f1"; });
+      for (const L of linhas) {
+        const lit = acesas[L.b], base = coresB[segCor[L.b]];
+        if (lit) {
+          ctx.beginPath(); let novo2 = true;
+          for (const ph of lats) { const q = G.proj(L.th, ph, rot); if (q.z < 0) { novo2 = true; continue; } if (novo2) { ctx.moveTo(q.x, q.y); novo2 = false; } else ctx.lineTo(q.x, q.y); }
+          ctx.strokeStyle = lit; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.4; ctx.shadowColor = lit; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
+        }
+        for (const ph of lats) {
+          const q = G.proj(L.th, ph, rot), kk = (q.z + 1) / 2;
+          ctx.globalAlpha = lit ? 0.25 + 0.75 * kk : 0.07 + 0.55 * kk;
+          ctx.fillStyle = lit || base;
+          ctx.beginPath(); ctx.arc(q.x, q.y, (lit ? 1.4 : 0.8) + 1.4 * kk, 0, 7); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      Object.keys(acesas).forEach((b) => {
+        const th = ((Number(b) + 0.5) / 14) * Math.PI * 2, f = (ms / 750 + Number(b) * 0.37) % 1, q = G.proj(th, -1.36 + 2.72 * f, rot);
+        if (q.z > 0) { ctx.fillStyle = '#ffffff'; ctx.shadowColor = acesas[b]; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(q.x, q.y, 3.2, 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
+      });
+      const nucleo = ctx.createRadialGradient(CX, CY, 0, CX, CY, R * 0.44);
+      nucleo.addColorStop(0, 'rgba(6,7,12,0.94)'); nucleo.addColorStop(0.65, 'rgba(6,7,12,0.72)'); nucleo.addColorStop(1, 'rgba(6,7,12,0)');
+      ctx.fillStyle = nucleo; ctx.beginPath(); ctx.arc(CX, CY, R * 0.44, 0, 7); ctx.fill();
+      ativos.forEach((s2) => {
+        const idade = (agora - s2.criado) / 2600;
+        let a = 1;
+        if (idade < 0.2) a = [1, 0.15, 1, 0.35, 1][Math.floor(idade / 0.04)] || 1; else if (idade > 0.7) a = Math.max(0, (1 - idade) / 0.3);
+        const q = G.proj(s2.th, s2.ph, rot), c = s2.cor || '#f4f4f1';
+        ctx.strokeStyle = c; ctx.lineWidth = 1.5;
+        ctx.globalAlpha = a * 0.9; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(s2.lx2, s2.ly2); ctx.stroke();
+        ctx.globalAlpha = a; ctx.setLineDash([4, 3]); const g0 = (ms / 500) % 7; ctx.beginPath(); ctx.arc(q.x, q.y, 13, g0, g0 + 6.28); ctx.stroke(); ctx.setLineDash([]);
+        [[-22, 0, -14, 0], [14, 0, 22, 0], [0, -22, 0, -14], [0, 14, 0, 22]].forEach((w) => { ctx.beginPath(); ctx.moveTo(q.x + w[0], q.y + w[1]); ctx.lineTo(q.x + w[2], q.y + w[3]); ctx.stroke(); });
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(q.x, q.y, 3.5, 0, 7); ctx.fill();
+        const e2 = (ms % 1200) / 1200; ctx.globalAlpha = a * (1 - e2); ctx.beginPath(); ctx.arc(q.x, q.y, 13 + 14 * e2, 0, 7); ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+      this.raf = requestAnimationFrame(quadro);
+    };
+    quadro();
+    const agendaAlvo = () => {
+      this.timerAlvo = setTimeout(() => {
+        if (this.proxAlvo && this.props.animar !== false) {
+          const s = (this.state.slots || [null, null, null, null, null]).slice();
+          const k = (this.cont = (this.cont || 0) + 1) % 5;
+          const G = this.globo, rot = G.rot();
+          let band = 0, th = 0, ph = 0, p = { x: 530, y: 514, z: 1 };
+          for (let tent = 0; tent < 30; tent++) { band = Math.floor(Math.random() * 14); th = ((band + 0.5) / 14) * Math.PI * 2; ph = (Math.random() * 2 - 1) * 1.05; p = G.proj(th, ph, rot); if (p.z > 0.35 && Math.hypot(p.x - 530, p.y - 514) > 150) break; }
+          const caixaW = 330, dirx = p.x >= 530 ? 1 : -1;
+          let bx0 = dirx > 0 ? p.x + 110 : p.x - 110 - caixaW;
+          bx0 = Math.max(20, Math.min(1060 - caixaW - 10, bx0));
+          const by0 = Math.max(70, Math.min(940, p.y - 80 * (p.y >= 514 ? -1 : 1) - 28));
+          s[k] = Object.assign({}, this.proxAlvo, { v: s[k] ? s[k].v + 1 : 0, band, th, ph, px: p.x, py: p.y, lx2: dirx > 0 ? bx0 : bx0 + caixaW, ly2: by0 + 28, criado: Date.now() });
+          const n = this.state.perguntas + 1;
+          this.gravarContagem(n);
+          this.setState({ slots: s, perguntas: n });
+        }
+        agendaAlvo();
+      }, 500 + Math.random() * 2500);
+    };
+    agendaAlvo();
+    this.relogio = setInterval(() => this.setState({ agora: new Date(), ...(new Date().toDateString() !== this.state.dia ? { dia: new Date().toDateString(), perguntas: 0 } : {}), batimento: this.state.batimento.slice(1).concat([Math.round(20 + Math.random() * 78)]) }), 1000);
+    this.pulso = setInterval(() => this.tique(), 1100);
+  }
+  componentWillUnmount() { clearInterval(this.relogio); clearInterval(this.pulso); clearTimeout(this.timerAlvo); cancelAnimationFrame(this.raf); }
+  tique() {
+    if (this.props.animar === false) return;
+    const ferr = ['ikv360.oportunidades', 'inhire.vagas', 'github.prs', 'm365.email', 'web.busca', 'estudio.slide', 'rdstation.leads', 'laborfit.exames'];
+    const estados = [['ok 1,4 s', 0], ['ok 2,2 s', 0], ['revisado', 0], ['Sonnet', 1], ['2 dados', 2], ['ok 0,9 s', 0]];
+    const fi = Math.floor(Math.random() * 14);
+    const i = [0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5][fi];
+    const nomesF = ["ikv360.oportunidades", "ikv360.contratos", "inhire.vagas", "github.prs", "m365.email", "m365.agenda", "web.busca", "estudio.slide", "estudio.revisao", "planilha.editar", "agente.executar", "rdstation.leads", "laborfit.exames", "documento.gerar"];
+    const sps = ["Comercial", "Diretoria", "RH", "Tecnologia", "Financeiro", "Marketing", "Operações"];
+    const tiposAlvo = [
+      ['MENSAGEM', () => sps[Math.floor(Math.random() * sps.length)] + ' | Haiku', () => 'resposta em ' + (0.8 + Math.random() * 2.4).toFixed(1).replace('.', ',') + ' s | ' + Math.round(600 + Math.random() * 2400) + ' tokens'],
+      ['ARTEFATO', () => 'painel ao vivo | Luna', () => 'Comercial | 4 gráficos | atualiza a cada 5 min'],
+      ['APRESENTAÇÃO', () => 'Estúdio | Luna', () => Math.round(5 + Math.random() * 8) + ' slides | revisão por IA ok'],
+      ['BRAIN', () => 'memória adicionada', () => sps[Math.floor(Math.random() * sps.length)] + ' | 1 documento | DLP ok'],
+      ['FERRAMENTA', () => nomesF[fi], () => (0.4 + Math.random() * 2).toFixed(1).replace('.', ',') + ' s | ok'],
+      ['INTEGRAÇÃO', () => ['IKV360 CRM', 'InHire', 'GitHub', 'Microsoft 365', 'RD Station', 'Laborfit'][Math.floor(Math.random() * 6)], () => 'consulta | ' + Math.round(10 + Math.random() * 400) + ' registros']
+    ];
+    const ta = tiposAlvo[Math.floor(Math.random() * tiposAlvo.length)];
+    const angA = Math.random() * Math.PI * 2, raioA = 0.5 + Math.random() * 0.42;
+    const corTipo = { 'MENSAGEM': '#7a8cff', 'ARTEFATO': '#3ee6d1', 'APRESENTAÇÃO': '#f5b445', 'BRAIN': '#ff7ab6', 'FERRAMENTA': '#5ee3a1', 'INTEGRAÇÃO': '#ff9f5a' };
+    const alvo = { tipo: ta[0], cor: corTipo[ta[0]], l1: ta[1](), l2: ta[2](), ang: angA, raio: raioA };
+    this.proxAlvo = alvo;
+    const e = estados[Math.floor(Math.random() * estados.length)];
+    const d = new Date();
+    const p2 = (n) => String(n).padStart(2, '0');
+    const qtd = this.state.qtd.slice(); qtd[i] += 1;
+    this.setState({
+      ativo: fi, integ: i, qtd,
+      ativos: Math.max(28, Math.min(46, this.state.ativos + (Math.random() < 0.5 ? 1 : -1))),
+      carga: Math.max(30, Math.min(70, this.state.carga + Math.round((Math.random() - 0.5) * 6))),
+      eventos: [{ hora: p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()), ferramenta: nomesF[fi], estado: e[0], tipo: e[1] }].concat(this.state.eventos).slice(0, 6)
+    });
+  }
+  renderVals() {
+    const g = this.geo, at = this.state.ativo, anim = this.props.animar !== false;
+    const nomes = ['IKV360 CRM', 'InHire', 'GitHub', 'Microsoft 365', 'Busca na web', 'Estúdio', 'RD Station', 'Laborfit'];
+    const sp = ['Comercial', 'RH', 'Tecnologia', 'Financeiro', 'Diretoria', 'Diretoria', 'Marketing', 'Operações'];
+    const assuntosN = ['pipeline de vendas', 'recrutamento', 'código e projetos', 'contratos', 'pesquisa de mercado', 'apresentações', 'campanhas', 'saúde ocupacional'];
+    const agora = Date.now();
+    const acesos = new Map();
+    (this.state.slots || []).forEach((sl) => { if (sl && anim && agora - sl.criado < 2600) { [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].forEach((d) => acesos.set((sl.fio + d + g.fios.length) % g.fios.length, sl.cor || '#f4f4f1')); } });
+    const fios = g.fios.map((f, idx) => {
+      const on = acesos.has(idx);
+      return { d: f.d, cor: on ? acesos.get(idx) : f.base, largura: on ? 1.4 : 1, opacidade: on ? 0.8 : 0.36 };
+    });
+    const pulsos = !anim ? [] : g.pulsosBase.map((p) => ({ d: p.d, classe: 'pulso', cor: '#dfe4ff', largura: 1.8, dur: p.dur, atraso: p.atraso }))
+      .concat(g.pulsosRota.filter((p) => acesos.has(p.i)).map((p) => ({ d: p.d, classe: 'rota', cor: acesos.get(p.i), largura: 2.6, dur: p.dur, atraso: p.atraso })));
+    const chipNomes = ['ikv360.oportunidades', 'ikv360.contratos', 'inhire.vagas', 'github.prs', 'm365.email', 'm365.agenda', 'web.busca', 'estudio.slide', 'estudio.revisao', 'planilha.editar', 'agente.executar', 'rdstation.leads', 'laborfit.exames', 'documento.gerar'];
+    const chipSeg = [0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5];
+    const chips = chipNomes.map((n, i) => {
+      const on = anim && chipSeg[i] === at;
+      return { nome: n, fundo: on ? '#f4f4f1' : 'rgba(24,26,36,.66)', texto: on ? '#0b0d1a' : '#d3d7e0', borda: on ? '#f4f4f1' : 'rgba(255,255,255,.12)' };
+    });
+    const pontas = chipNomes.map((n, i) => {
+      const on = anim && chipSeg[i] === at;
+      const ang = (i / chipNomes.length) * Math.PI * 2 - Math.PI / 2 + 0.11;
+      const c = Math.cos(ang), s2 = Math.sin(ang);
+      const x1 = 545 + 330 * c, y1 = 335 + 316 * s2;
+      const x2 = 545 + 372 * c, y2 = 335 + 360 * s2;
+      const ancora = "middle";
+      const tx = 545 + (392 + 78 * Math.abs(c)) * c;
+      const ty = 335 + (384 + 10 * Math.abs(s2)) * s2;
+      return { nome: n, x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), tx: tx.toFixed(1), ty: ty.toFixed(1), ancora,
+        cor: on ? '#ffffff' : '#c9ced9', peso: on ? 600 : 400, linha: on ? '#f4f4f1' : 'rgba(255,255,255,.35)', largura: on ? 2 : 1, ponto: on ? '#f4f4f1' : '#7a8cff', halo: on ? 9 : 0 };
+    });
+    const geo = (al) => {
+      const ax = al.px, ay = al.py;
+      const dirx = ax >= 530 ? 1 : -1;
+      const caixaW = 330;
+      let bx = dirx > 0 ? ax + 110 : ax - 110 - caixaW;
+      bx = Math.max(20, Math.min(1060 - caixaW - 10, bx));
+      const by = Math.max(70, Math.min(940, ay - 80 * (ay >= 514 ? -1 : 1) - 28));
+      const lx2 = dirx > 0 ? bx : bx + caixaW, ly2 = by + 28;
+      return { cor: al.cor || '#f4f4f1', tipo: al.tipo, l1: al.l1, l2: al.l2, classe: al.v % 2 ? 'pisB' : 'pisA', x: ax.toFixed(1), y: ay.toFixed(1), bx: bx.toFixed(1), by: by.toFixed(1), len: Math.hypot(lx2 - ax, ly2 - ay).toFixed(1), ang: (Math.atan2(ly2 - ay, lx2 - ax) * 180 / Math.PI).toFixed(1) };
+    };
+    const alvos = anim ? (this.state.slots || []).filter((sl) => sl && sl.px != null).map(geo) : [];
+    const lista = (it) => { const m = Math.max.apply(null, it.map((x) => x[1])); return it.map((x, i) => ({ nome: x[0], qtd: x[1], pct: Math.round((x[1] / m) * 100), cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][i % 6] })); };
+    const ferr = [['consultar CRM', 402, 488], ['gerar apresentação', 96, 141], ['buscar na web', 150, 133], ['rodar agente', 61, 96], ['editar planilha', 70, 91], ['ler e-mail', 88, 74]];
+    const maxF = 500;
+    const halteres = ferr.map((f) => {
+      const o = (f[1] / maxF) * 100, h = (f[2] / maxF) * 100;
+      const dlt = Math.round(((f[2] - f[1]) / f[1]) * 100);
+      return { nome: f[0], ontem: o.toFixed(1), hoje: h.toFixed(1), min: Math.min(o, h).toFixed(1), vao: Math.abs(h - o).toFixed(1), delta: (dlt > 0 ? '+' : '') + dlt + '%', cor: dlt >= 0 ? '#a3afff' : '#8a91a1' };
+    });
+    const tipos = [['#c7cdff', 'rgba(122,140,255,.14)'], ['#e9d3a8', 'rgba(245,180,69,.10)'], ['#a3afff', 'rgba(122,140,255,.10)']];
+    const eventos = this.state.eventos.map((e) => {
+      const escalada = e.tipo === 1 || e.ferramenta.indexOf('escalada') >= 0;
+      const paginas = !escalada && (e.ferramenta.indexOf('estudio') >= 0 || e.ferramenta.indexOf('documento') >= 0);
+      const modelo = escalada ? 'Sonnet' : paginas ? 'Luna' : 'Haiku';
+      return { hora: e.hora.slice(0, 5), ferramenta: e.ferramenta, estado: e.estado === 'Sonnet' ? 'escalada' : e.estado, cor: tipos[e.tipo][0], fundo: tipos[e.tipo][1], modelo, anthropic: !paginas, openai: paginas };
+    });
+    const numeros = [
+      { valor: '2,4', unidade: 's', rotulo: '1ª resposta p50', linha: g.linhas[0], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][0] },
+      { valor: '6,1', unidade: 's', rotulo: '1ª resposta p95', linha: g.linhas[1], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][1] },
+      { valor: '68', unidade: '%', rotulo: 'acerto do cache', linha: g.linhas[2], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][2] },
+      { valor: '31', unidade: '', rotulo: 'escaladas', linha: g.linhas[3], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][3] },
+      { valor: '1.902', unidade: '', rotulo: 'dados mascarados', linha: g.linhas[4], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][4] },
+      { valor: '18', unidade: '', rotulo: 'apresentações hoje', linha: g.linhas[5], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][5] }
+    ];
+    const maxB = Math.max.apply(null, this.state.batimento);
+    const a = this.state.agora, p2 = (n) => String(n).padStart(2, '0');
+    return {
+      hora: p2(a.getHours()) + ':' + p2(a.getMinutes()) + ':' + p2(a.getSeconds()),
+      perguntas: this.state.perguntas.toLocaleString('pt-BR'),
+      zera: (() => { const m = new Date(a); m.setHours(24, 0, 0, 0); const f = Math.max(0, Math.floor((m - a) / 1000)); return 'desde 00h · zera em ' + p2(Math.floor(f / 3600)) + ':' + p2(Math.floor((f % 3600) / 60)) + ':' + p2(f % 60); })(),
+      ativos: this.state.ativos,
+      carga: this.state.carga,
+      rede: this.geo.rede, redePulsos: this.geo.redePulsos, redeNos: this.geo.redeNos,
+      alvos, chips, pontas, fios, pulsos, eventos, numeros, halteres,
+      espinhos: g.espinhos, pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
+      pareto: g.pareto, paretoLinha: g.paretoLinha, tokbar: g.tokbar, tok1: g.tok1, tok2: g.tok2, tok3: g.tok3,
+      batimento: this.state.batimento.map((v, i) => ({ h: v, cor: i === 59 ? '#f4f4f1' : v / maxB > 0.8 ? '#7a8cff' : v / maxB > 0.55 ? 'rgba(122,140,255,.45)' : 'rgba(255,255,255,.14)' })),
+      destaque: { ferramenta: chipNomes[at], nome: nomes[this.state.integ], qtd: this.state.qtd[this.state.integ].toLocaleString("pt-BR"), space: sp[this.state.integ], assunto: assuntosN[this.state.integ] },
+      assuntos: lista([['pipeline de vendas', 312], ['contratos', 204], ['recrutamento', 156], ['apresentações', 141], ['código e projetos', 98], ['marketing', 77]])
+    };
+  }
+}
+
+</script>
+</body>
+</html>
