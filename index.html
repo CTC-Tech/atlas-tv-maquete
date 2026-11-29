@@ -57,22 +57,7 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 <template id="modelo">
 <div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 26px 32px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 30% 0%, #1d2346 0%, #0b0c14 55%), #0b0c14; color: #f1f3f8; font-family: Jost, system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
 <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden">
-<div style="position: absolute; inset: 0; background-image: radial-gradient(rgba(199,205,255,.14) 1px, transparent 1.4px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(ellipse at 40% 50%, #000 20%, transparent 78%); mask-image: radial-gradient(ellipse at 40% 50%, #000 20%, transparent 78%)"></div>
-<svg class="deriva" width="1920" height="1080" viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0">
-<g stroke="#7a8cff" stroke-width="1" fill="none">
-<sc-for list="{{rede}}" as="r" hint-placeholder-count="40">
-<line x1="{{r.x1}}" y1="{{r.y1}}" x2="{{r.x2}}" y2="{{r.y2}}" stroke-opacity="{{r.op}}"></line>
-</sc-for>
-</g>
-<g fill="none" stroke-linecap="round">
-<sc-for list="{{redePulsos}}" as="r" hint-placeholder-count="8">
-<line class="pulso" pathLength="100" x1="{{r.x1}}" y1="{{r.y1}}" x2="{{r.x2}}" y2="{{r.y2}}" stroke="#c7cdff" stroke-opacity="0.55" stroke-width="1.4" style="animation-duration: {{r.dur}}s; animation-delay: {{r.atraso}}s"></line>
-</sc-for>
-</g>
-<sc-for list="{{redeNos}}" as="n" hint-placeholder-count="40">
-<circle class="cintila" cx="{{n.x}}" cy="{{n.y}}" r="{{n.r}}" fill="#c7cdff" fill-opacity="{{n.op}}" style="animation-delay: {{n.atraso}}s"></circle>
-</sc-for>
-</svg>
+<div style="position: absolute; inset: 0; background-image: radial-gradient(rgba(199,205,255,.14) 1px, transparent 1.4px); background-size: 34px 34px"></div>
 </div>
 
 
