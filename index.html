@@ -37,6 +37,10 @@ a{color:#7a8cff}a:hover{color:#c7cdff}
 @keyframes piscaB{0%{opacity:0}4%{opacity:1}8%{opacity:.15}12%{opacity:1}16%{opacity:.35}20%{opacity:1}70%{opacity:1}100%{opacity:0}}
 .pisA{animation:piscaA 2.6s linear forwards}
 .pisB{animation:piscaB 2.6s linear forwards}
+@keyframes deriva{0%{transform:translate(0,0)}100%{transform:translate(-24px,14px)}}
+@keyframes cintilaF{0%,100%{opacity:.35}50%{opacity:1}}
+.deriva{animation:deriva 40s ease-in-out infinite alternate}
+.cintila{animation:cintilaF 4.5s ease-in-out infinite}
 .pisca{animation:pisca 1.4s ease-in-out infinite}
 .vidro{background:linear-gradient(160deg,rgba(60,66,84,.5),rgba(16,18,26,.6));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
 .pilula{background:rgba(24,26,36,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:999px}
@@ -52,6 +56,24 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 <div id="raiz"></div>
 <template id="modelo">
 <div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 26px 32px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 30% 0%, #1d2346 0%, #0b0c14 55%), #0b0c14; color: #f1f3f8; font-family: Jost, system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden">
+<div style="position: absolute; inset: 0; background-image: radial-gradient(rgba(199,205,255,.14) 1px, transparent 1.4px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(ellipse at 40% 50%, #000 20%, transparent 78%); mask-image: radial-gradient(ellipse at 40% 50%, #000 20%, transparent 78%)"></div>
+<svg class="deriva" width="1920" height="1080" viewBox="0 0 1920 1080" style="position: absolute; left: 0; top: 0">
+<g stroke="#7a8cff" stroke-width="1" fill="none">
+<sc-for list="{{rede}}" as="r" hint-placeholder-count="40">
+<line x1="{{r.x1}}" y1="{{r.y1}}" x2="{{r.x2}}" y2="{{r.y2}}" stroke-opacity="{{r.op}}"></line>
+</sc-for>
+</g>
+<g fill="none" stroke-linecap="round">
+<sc-for list="{{redePulsos}}" as="r" hint-placeholder-count="8">
+<line class="pulso" pathLength="100" x1="{{r.x1}}" y1="{{r.y1}}" x2="{{r.x2}}" y2="{{r.y2}}" stroke="#c7cdff" stroke-opacity="0.55" stroke-width="1.4" style="animation-duration: {{r.dur}}s; animation-delay: {{r.atraso}}s"></line>
+</sc-for>
+</g>
+<sc-for list="{{redeNos}}" as="n" hint-placeholder-count="40">
+<circle class="cintila" cx="{{n.x}}" cy="{{n.y}}" r="{{n.r}}" fill="#c7cdff" fill-opacity="{{n.op}}" style="animation-delay: {{n.atraso}}s"></circle>
+</sc-for>
+</svg>
+</div>
 
 
 
@@ -407,7 +429,17 @@ class Component extends DCLogic {
     const umaVolta = Array.from({ length: 60 }, (_, i) => { const base = 0.55 + 0.35 * Math.sin(i / 4.7) + (rnd() - 0.5) * 0.25; const c = Math.max(8, Math.round(base * 52)); const p = Math.max(4, Math.round((0.5 + 0.4 * Math.sin(i / 3.1 + 1)) * 24)); const a = Math.max(3, Math.round((0.4 + 0.5 * rnd()) * 16)); return { c, p, a }; });
     const ciclo = (amp, fase, base) => { let d = ""; for (let i = 0; i <= 120; i++) { const u = (i / 120) * Math.PI * 2; const y = base + amp * Math.sin(3 * u + fase) + amp * 0.45 * Math.sin(7 * u + fase * 2) + amp * 0.25 * Math.sin(13 * u + fase * 3); d += (i ? " L" : "M") + ((i / 120) * 534).toFixed(1) + " " + y.toFixed(1); } return d; };
     const tokbar = umaVolta.concat(umaVolta);
-    this.geo = { fios, tokbar, pulsosBase, pulsosRota, espinhos, pontos, medidor, fatias, topSpaces, pareto, paretoLinha, linhas: Array.from({ length: 6 }, linha), tok1: ciclo(18, 0, 40), tok2: ciclo(14, 1.4, 80), tok3: ciclo(10, 2.6, 118) };
+    let sF = 97;
+    const rF = () => { sF = (sF * 16807) % 2147483647; return sF / 2147483647; };
+    const redeNos = [];
+    for (let k = 0; k < 46; k++) redeNos.push({ x: Math.round(rF() * 1920), y: Math.round(rF() * 1080), r: (1 + rF() * 1.8).toFixed(1), op: (0.35 + rF() * 0.4).toFixed(2), atraso: (-rF() * 4.5).toFixed(2) });
+    const rede = [];
+    redeNos.forEach((a, i) => {
+      const viz = redeNos.map((b, j) => ({ j, d: Math.hypot(a.x - b.x, a.y - b.y) })).filter((v) => v.j > i && v.d < 260).sort((p, q) => p.d - q.d).slice(0, 2);
+      viz.forEach((v) => { const b = redeNos[v.j]; rede.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, op: (0.12 + (1 - v.d / 260) * 0.14).toFixed(3) }); });
+    });
+    const redePulsos = rede.filter((_, i) => i % 5 === 0).slice(0, 9).map((r) => ({ x1: r.x1, y1: r.y1, x2: r.x2, y2: r.y2, dur: (3.5 + rF() * 3).toFixed(2), atraso: (-rF() * 5).toFixed(2) }));
+    this.geo = { rede, redePulsos, redeNos, fios, tokbar, pulsosBase, pulsosRota, espinhos, pontos, medidor, fatias, topSpaces, pareto, paretoLinha, linhas: Array.from({ length: 6 }, linha), tok1: ciclo(18, 0, 40), tok2: ciclo(14, 1.4, 80), tok3: ciclo(10, 2.6, 118) };
     this.state = {
       agora: new Date(), ativo: 0, integ: 0, perguntas: this.lerContagem(), dia: new Date().toDateString(), ativos: 37, carga: 46,
       qtd: [488, 61, 74, 212, 133, 141, 39, 22],
@@ -559,6 +591,7 @@ class Component extends DCLogic {
       zera: (() => { const m = new Date(a); m.setHours(24, 0, 0, 0); const f = Math.max(0, Math.floor((m - a) / 1000)); return 'desde 00h · zera em ' + p2(Math.floor(f / 3600)) + ':' + p2(Math.floor((f % 3600) / 60)) + ':' + p2(f % 60); })(),
       ativos: this.state.ativos,
       carga: this.state.carga,
+      rede: this.geo.rede, redePulsos: this.geo.redePulsos, redeNos: this.geo.redeNos,
       alvos, chips, pontas, fios, pulsos, eventos, numeros, halteres,
       espinhos: g.espinhos, pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
       pareto: g.pareto, paretoLinha: g.paretoLinha, tokbar: g.tokbar, tok1: g.tok1, tok2: g.tok2, tok3: g.tok3,
