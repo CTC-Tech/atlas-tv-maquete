@@ -166,8 +166,8 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
 <span style="font-size: 17px">Modelos</span>
 <span><span style="color: #7a8cff">●</span> Haiku · conversa <span style="float: right">71%</span></span>
-<span><span style="color: #3ee6d1">●</span> Luna · páginas <span style="float: right">22%</span></span>
-<span><span style="color: #f5b445">●</span> Sonnet · escalada <span style="float: right">7%</span></span>
+<span><span style="color: #c7cdff">●</span> Luna · páginas <span style="float: right">22%</span></span>
+<span><span style="color: #f4f4f1">●</span> Sonnet · escalada <span style="float: right">7%</span></span>
 </div>
 </section>
 
@@ -215,12 +215,12 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 </section>
 
 <section class="vidro" style="grid-column: span 2; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">Fluxo de tokens <span class="rotulo">30 min · <span style="color: #7a8cff">conversa</span> · <span style="color: #3ee6d1">páginas</span> · <span style="color: #f5b445">agentes</span></span></span><span style="font-size: 18px">1,24 M<span class="rotulo"> /min</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">Fluxo de tokens <span class="rotulo">30 min · <span style="color: #7a8cff">conversa</span> · <span style="color: #a3afff">páginas</span> · <span style="color: #f4f4f1">agentes</span></span></span><span style="font-size: 18px">1,24 M<span class="rotulo"> /min</span></span></div>
 <div style="flex: 1; min-height: 0; overflow: hidden; position: relative">
 <svg class="corrida" width="200%" height="100%" viewBox="0 0 1068 150" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0" aria-hidden="true">
 <path d="{{tok1}}" stroke="#7a8cff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok1}}" transform="translate(534 0)" stroke="#7a8cff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
-<path d="{{tok2}}" stroke="#3ee6d1" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok2}}" transform="translate(534 0)" stroke="#3ee6d1" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
-<path d="{{tok3}}" stroke="#f5b445" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok3}}" transform="translate(534 0)" stroke="#f5b445" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{tok2}}" stroke="#a3afff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok2}}" transform="translate(534 0)" stroke="#a3afff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{tok3}}" stroke="#f4f4f1" stroke-opacity="0.7" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok3}}" transform="translate(534 0)" stroke="#f4f4f1" stroke-opacity="0.7" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
 </svg>
 </div>
 </section>
@@ -243,7 +243,7 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 </div>
 </section>
 
-<section style="border-radius: 26px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; background: linear-gradient(165deg, rgba(58,48,170,.92) 0%, rgba(140,80,220,.9) 55%, rgba(255,122,182,.88) 100%); border: 1px solid rgba(255,255,255,.14)">
+<section style="border-radius: 26px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; background: linear-gradient(165deg, rgba(27,40,120,.92) 0%, rgba(39,66,232,.75) 60%, rgba(122,140,255,.7) 100%); border: 1px solid rgba(255,255,255,.14)">
 <span style="font-size: 17px">Tempo de resposta <span style="color: #dfe4ff; font-size: 14px">mediana</span></span>
 <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 46px; line-height: 1">2,4</span><span style="font-size: 18px; color: #dfe4ff">s</span><span style="margin-left: auto; font-size: 13px; color: #dfe4ff; text-align: right">p95 6,1 s<br>65% abaixo de 2 s</span></div>
 <div style="flex: 1; min-height: 0">
@@ -386,10 +386,10 @@ class Component extends DCLogic {
       const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
       const longo = i % 5 === 0, r1 = longo ? 58 : 63, r2 = 72;
       const f = i / 60;
-      const cor = f < 0.71 ? '#7a8cff' : f < 0.93 ? '#3ee6d1' : '#f5b445';
+      const cor = f < 0.71 ? '#7a8cff' : f < 0.93 ? '#c7cdff' : '#f4f4f1';
       medidor.push({ x1: (r1 * Math.cos(a)).toFixed(1), y1: (r1 * Math.sin(a)).toFixed(1), x2: (r2 * Math.cos(a)).toFixed(1), y2: (r2 * Math.sin(a)).toFixed(1), cor });
     }
-    const spaces = [['Comercial', 412, '#7a8cff'], ['Diretoria', 188, '#f5b445'], ['RH', 156, '#ff7ab6'], ['Tecnologia', 141, '#3ee6d1'], ['Financeiro', 120, '#5ee3a1'], ['Marketing', 98, '#ff9f5a'], ['Operações', 84, '#5aa9ff'], ['Jurídico', 52, '#9b8cff'], ['CTC Geral', 33, '#c7cdff']];
+    const spaces = [['Comercial', 412, '#7a8cff'], ['Diretoria', 188, '#8e9cff'], ['RH', 156, '#a3afff'], ['Tecnologia', 141, '#b5bfff'], ['Financeiro', 120, '#c7cdff'], ['Marketing', 98, '#5f72f2'], ['Operações', 84, '#4d63f0'], ['Jurídico', 52, '#3b52d9'], ['CTC Geral', 33, '#2742e8']];
     const maxS = 412, fatias = [];
     spaces.forEach((sp, i) => {
       const a0 = (i / spaces.length) * Math.PI * 2 - Math.PI / 2 + 0.03;
@@ -528,15 +528,15 @@ class Component extends DCLogic {
       return { cor: al.cor || '#f4f4f1', tipo: al.tipo, l1: al.l1, l2: al.l2, classe: al.v % 2 ? 'pisB' : 'pisA', x: ax.toFixed(1), y: ay.toFixed(1), bx: bx.toFixed(1), by: by.toFixed(1), len: Math.hypot(lx2 - ax, ly2 - ay).toFixed(1), ang: (Math.atan2(ly2 - ay, lx2 - ax) * 180 / Math.PI).toFixed(1) };
     };
     const alvos = anim ? (this.state.slots || []).filter((sl) => sl && sl.px != null).map(geo) : [];
-    const lista = (it) => { const m = Math.max.apply(null, it.map((x) => x[1])); return it.map((x, i) => ({ nome: x[0], qtd: x[1], pct: Math.round((x[1] / m) * 100), cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][i % 6] })); };
+    const lista = (it) => { const m = Math.max.apply(null, it.map((x) => x[1])); return it.map((x, i) => ({ nome: x[0], qtd: x[1], pct: Math.round((x[1] / m) * 100), cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][i % 6] })); };
     const ferr = [['consultar CRM', 402, 488], ['gerar apresentação', 96, 141], ['buscar na web', 150, 133], ['rodar agente', 61, 96], ['editar planilha', 70, 91], ['ler e-mail', 88, 74]];
     const maxF = 500;
     const halteres = ferr.map((f) => {
       const o = (f[1] / maxF) * 100, h = (f[2] / maxF) * 100;
       const dlt = Math.round(((f[2] - f[1]) / f[1]) * 100);
-      return { nome: f[0], ontem: o.toFixed(1), hoje: h.toFixed(1), min: Math.min(o, h).toFixed(1), vao: Math.abs(h - o).toFixed(1), delta: (dlt > 0 ? '+' : '') + dlt + '%', cor: dlt >= 0 ? '#5ee3a1' : '#ff7ab6' };
+      return { nome: f[0], ontem: o.toFixed(1), hoje: h.toFixed(1), min: Math.min(o, h).toFixed(1), vao: Math.abs(h - o).toFixed(1), delta: (dlt > 0 ? '+' : '') + dlt + '%', cor: dlt >= 0 ? '#a3afff' : '#8a91a1' };
     });
-    const tipos = [['#5ee3a1', 'rgba(94,227,161,.14)'], ['#f5b445', 'rgba(245,180,69,.16)'], ['#ff7ab6', 'rgba(255,122,182,.16)']];
+    const tipos = [['#c7cdff', 'rgba(122,140,255,.14)'], ['#e9d3a8', 'rgba(245,180,69,.10)'], ['#a3afff', 'rgba(122,140,255,.10)']];
     const eventos = this.state.eventos.map((e) => {
       const escalada = e.tipo === 1 || e.ferramenta.indexOf('escalada') >= 0;
       const paginas = !escalada && (e.ferramenta.indexOf('estudio') >= 0 || e.ferramenta.indexOf('documento') >= 0);
@@ -544,12 +544,12 @@ class Component extends DCLogic {
       return { hora: e.hora.slice(0, 5), ferramenta: e.ferramenta, estado: e.estado === 'Sonnet' ? 'escalada' : e.estado, cor: tipos[e.tipo][0], fundo: tipos[e.tipo][1], modelo, anthropic: !paginas, openai: paginas };
     });
     const numeros = [
-      { valor: '2,4', unidade: 's', rotulo: '1ª resposta p50', linha: g.linhas[0], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][0] },
-      { valor: '6,1', unidade: 's', rotulo: '1ª resposta p95', linha: g.linhas[1], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][1] },
-      { valor: '68', unidade: '%', rotulo: 'acerto do cache', linha: g.linhas[2], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][2] },
-      { valor: '31', unidade: '', rotulo: 'escaladas', linha: g.linhas[3], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][3] },
-      { valor: '1.902', unidade: '', rotulo: 'dados mascarados', linha: g.linhas[4], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][4] },
-      { valor: '18', unidade: '', rotulo: 'apresentações hoje', linha: g.linhas[5], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][5] }
+      { valor: '2,4', unidade: 's', rotulo: '1ª resposta p50', linha: g.linhas[0], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][0] },
+      { valor: '6,1', unidade: 's', rotulo: '1ª resposta p95', linha: g.linhas[1], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][1] },
+      { valor: '68', unidade: '%', rotulo: 'acerto do cache', linha: g.linhas[2], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][2] },
+      { valor: '31', unidade: '', rotulo: 'escaladas', linha: g.linhas[3], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][3] },
+      { valor: '1.902', unidade: '', rotulo: 'dados mascarados', linha: g.linhas[4], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][4] },
+      { valor: '18', unidade: '', rotulo: 'apresentações hoje', linha: g.linhas[5], cor: ['#7a8cff', '#8e9cff', '#a3afff', '#b5bfff', '#c7cdff', '#d6dbff'][5] }
     ];
     const maxB = Math.max.apply(null, this.state.batimento);
     const a = this.state.agora, p2 = (n) => String(n).padStart(2, '0');
@@ -562,7 +562,7 @@ class Component extends DCLogic {
       alvos, chips, pontas, fios, pulsos, eventos, numeros, halteres,
       espinhos: g.espinhos, pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
       pareto: g.pareto, paretoLinha: g.paretoLinha, tokbar: g.tokbar, tok1: g.tok1, tok2: g.tok2, tok3: g.tok3,
-      batimento: this.state.batimento.map((v, i) => ({ h: v, cor: i === 59 ? '#f4f4f1' : v / maxB > 0.8 ? '#3ee6d1' : v / maxB > 0.55 ? 'rgba(122,140,255,.7)' : 'rgba(255,255,255,.16)' })),
+      batimento: this.state.batimento.map((v, i) => ({ h: v, cor: i === 59 ? '#f4f4f1' : v / maxB > 0.8 ? '#7a8cff' : v / maxB > 0.55 ? 'rgba(122,140,255,.45)' : 'rgba(255,255,255,.14)' })),
       destaque: { ferramenta: chipNomes[at], nome: nomes[this.state.integ], qtd: this.state.qtd[this.state.integ].toLocaleString("pt-BR"), space: sp[this.state.integ], assunto: assuntosN[this.state.integ] },
       assuntos: lista([['pipeline de vendas', 312], ['contratos', 204], ['recrutamento', 156], ['apresentações', 141], ['código e projetos', 98], ['marketing', 77]])
     };
