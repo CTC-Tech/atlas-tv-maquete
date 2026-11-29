@@ -113,6 +113,7 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 <svg width="30" height="38" viewBox="0 -17 47 61" aria-hidden="true"><path fill="#7a8cff" fill-rule="evenodd" d="M23.5 0 L47 44 L0 44 Z M23.5 9 L5.5 39 L41.5 39 Z"></path><circle fill="#7a8cff" cx="23.5" cy="-9.5" r="3.5"></circle></svg>
 <span style="font-size: 15px; color: #a7adbb">interações hoje</span>
 <span style="font-family: Doto, monospace; font-weight: 900; font-size: 54px; line-height: 1; color: #f7f8fb">{{perguntas}}</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em; color: #8a91a1; margin-top: 4px">{{zera}}</span>
 </div>
 <sc-for list="{{alvos}}" as="a" hint-placeholder-count="3">
 <div class="{{a.classe}}" style="position: absolute; left: 0; top: 0; width: 1060px; height: 100%; pointer-events: none">
@@ -409,7 +410,7 @@ class Component extends DCLogic {
     const tokbar = umaVolta.concat(umaVolta);
     this.geo = { fios, tokbar, pulsosBase, pulsosRota, espinhos, pontos, medidor, fatias, topSpaces, pareto, paretoLinha, linhas: Array.from({ length: 6 }, linha), tok1: ciclo(18, 0, 40), tok2: ciclo(14, 1.4, 80), tok3: ciclo(10, 2.6, 118) };
     this.state = {
-      agora: new Date(), ativo: 0, integ: 0, perguntas: 1284, ativos: 37, carga: 46,
+      agora: new Date(), ativo: 0, integ: 0, perguntas: this.lerContagem(), dia: new Date().toDateString(), ativos: 37, carga: 46,
       qtd: [488, 61, 74, 212, 133, 141, 39, 22],
       batimento: Array.from({ length: 60 }, () => Math.round(20 + rnd() * 75)),
       eventos: [
@@ -421,6 +422,12 @@ class Component extends DCLogic {
         { hora: '10:41:52', ferramenta: 'dlp.mascara', estado: '3 dados', tipo: 2 }
       ]
     };
+  }
+  lerContagem() {
+    try { return Number(localStorage.getItem('atlas-tv-interacoes-' + new Date().toDateString())) || 0; } catch (e) { return 0; }
+  }
+  gravarContagem(n) {
+    try { localStorage.setItem('atlas-tv-interacoes-' + new Date().toDateString(), String(n)); } catch (e) { /* sem armazenamento: conta só nesta sessão */ }
   }
   componentDidMount() {
     this.t0 = performance.now();
@@ -435,13 +442,15 @@ class Component extends DCLogic {
           const rot = (((performance.now() - this.t0) / 160000) % 1) * Math.PI * 2;
           const sx = 545 + (lx - 545) * Math.cos(rot) - (ly - 335) * Math.sin(rot), sy = 335 + (lx - 545) * Math.sin(rot) + (ly - 335) * Math.cos(rot);
           s[k] = Object.assign({}, this.proxAlvo, { v: s[k] ? s[k].v + 1 : 0, fio: fi2, px: sx - 15, py: sy + 179, criado: Date.now() });
-          this.setState({ slots: s });
+          const n = this.state.perguntas + 1;
+          this.gravarContagem(n);
+          this.setState({ slots: s, perguntas: n });
         }
         agendaAlvo();
       }, 500 + Math.random() * 2500);
     };
     agendaAlvo();
-    this.relogio = setInterval(() => this.setState({ agora: new Date(), batimento: this.state.batimento.slice(1).concat([Math.round(20 + Math.random() * 78)]) }), 1000);
+    this.relogio = setInterval(() => this.setState({ agora: new Date(), ...(new Date().toDateString() !== this.state.dia ? { dia: new Date().toDateString(), perguntas: 0 } : {}), batimento: this.state.batimento.slice(1).concat([Math.round(20 + Math.random() * 78)]) }), 1000);
     this.pulso = setInterval(() => this.tique(), 1100);
   }
   componentWillUnmount() { clearInterval(this.relogio); clearInterval(this.pulso); clearTimeout(this.timerAlvo); }
@@ -471,7 +480,6 @@ class Component extends DCLogic {
     const qtd = this.state.qtd.slice(); qtd[i] += 1;
     this.setState({
       ativo: fi, integ: i, qtd,
-      perguntas: this.state.perguntas + 1,
       ativos: Math.max(28, Math.min(46, this.state.ativos + (Math.random() < 0.5 ? 1 : -1))),
       carga: Math.max(30, Math.min(70, this.state.carga + Math.round((Math.random() - 0.5) * 6))),
       eventos: [{ hora: p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()), ferramenta: nomesF[fi], estado: e[0], tipo: e[1] }].concat(this.state.eventos).slice(0, 6)
@@ -548,6 +556,7 @@ class Component extends DCLogic {
     return {
       hora: p2(a.getHours()) + ':' + p2(a.getMinutes()) + ':' + p2(a.getSeconds()),
       perguntas: this.state.perguntas.toLocaleString('pt-BR'),
+      zera: (() => { const m = new Date(a); m.setHours(24, 0, 0, 0); const f = Math.max(0, Math.floor((m - a) / 1000)); return 'desde 00h · zera em ' + p2(Math.floor(f / 3600)) + ':' + p2(Math.floor((f % 3600) / 60)) + ':' + p2(f % 60); })(),
       ativos: this.state.ativos,
       carga: this.state.carga,
       alvos, chips, pontas, fios, pulsos, eventos, numeros, halteres,
