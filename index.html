@@ -102,7 +102,7 @@ html,body{margin:0;height:100%;background:#06070c;overflow:hidden}
 <ellipse cx="545" cy="335" rx="330" ry="315" fill="none" stroke="url(#atmo)" stroke-width="26" stroke-opacity="0.28" filter="url(#borrao)"></ellipse>
 <g class="giro">
 <sc-for list="{{espinhos}}" as="e" hint-placeholder-count="40">
-<line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" stroke="{{e.cor}}" stroke-width="1" stroke-opacity="0.6" stroke-linecap="round"></line>
+<line class="{{e.classe}}" x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" stroke="{{e.cor}}" stroke-width="{{e.largura}}" stroke-opacity="{{e.op}}" stroke-linecap="round"></line>
 <circle cx="{{e.x2}}" cy="{{e.y2}}" r="1.8" fill="{{e.cor}}"></circle>
 </sc-for>
 <sc-for list="{{fios}}" as="f" hint-placeholder-count="40">
@@ -372,7 +372,7 @@ class Component extends DCLogic {
       const x1 = cx + 318 * ex, y1 = cy + 302 * ey;
       const len = 10 + Math.pow(rnd(), 1.6) * 62;
       const laranja = a > 2.2 && a < 4.0;
-      espinhos.push({ x1: x1.toFixed(1), y1: y1.toFixed(1), x2: (x1 + len * ex).toFixed(1), y2: (y1 + len * ey).toFixed(1), cor: laranja ? '#7a8cff' : '#eef1f7' });
+      espinhos.push({ x1: x1.toFixed(1), y1: y1.toFixed(1), x2: (x1 + len * ex).toFixed(1), y2: (y1 + len * ey).toFixed(1), cor: laranja ? '#7a8cff' : '#eef1f7', ang: a });
     }
     const pontos = [];
     for (let k = 0; k < 10; k++) {
@@ -461,6 +461,7 @@ class Component extends DCLogic {
           const n = this.state.perguntas + 1;
           this.gravarContagem(n);
           this.setState({ slots: s, perguntas: n });
+          setTimeout(() => this.forceUpdate(), 2650);
         }
         agendaAlvo();
       }, 500 + Math.random() * 2500);
@@ -578,7 +579,15 @@ class Component extends DCLogic {
       carga: this.state.carga,
       rede: this.geo.rede, redePulsos: this.geo.redePulsos, redeNos: this.geo.redeNos,
       alvos, chips, pontas, fios, pulsos, eventos, numeros, halteres,
-      espinhos: g.espinhos, pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
+      espinhos: (() => {
+        const vivos = (this.state.slots || []).filter((sl) => sl && sl.fio != null && anim && agora - sl.criado < 2600).map((sl) => { const q = g.fios[sl.fio].g; return { ang: Math.atan2(q[1] - 335, q[0] - 545), cor: sl.cor || '#f4f4f1', classe: sl.v % 2 ? 'pisB' : 'pisA' }; });
+        return g.espinhos.map((e) => {
+          const hit = vivos.find((v) => { let d = Math.abs(((e.ang - v.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); return d < 0.24; });
+          if (!hit) return { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, cor: e.cor, largura: 1, op: 0.6, classe: '' };
+          const x2 = (+e.x1 + (e.x2 - e.x1) * 1.9).toFixed(1), y2 = (+e.y1 + (e.y2 - e.y1) * 1.9).toFixed(1);
+          return { x1: e.x1, y1: e.y1, x2, y2, cor: hit.cor, largura: 2, op: 1, classe: hit.classe };
+        });
+      })(), pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
       pareto: g.pareto, paretoLinha: g.paretoLinha, tokbar: g.tokbar, tok1: g.tok1, tok2: g.tok2, tok3: g.tok3,
       batimento: this.state.batimento.map((v, i) => ({ h: v, cor: i === 59 ? '#f4f4f1' : v / maxB > 0.8 ? '#7a8cff' : v / maxB > 0.55 ? 'rgba(122,140,255,.45)' : 'rgba(255,255,255,.14)' })),
       destaque: { ferramenta: chipNomes[at], nome: nomes[this.state.integ], qtd: this.state.qtd[this.state.integ].toLocaleString("pt-BR"), space: sp[this.state.integ], assunto: assuntosN[this.state.integ] },
