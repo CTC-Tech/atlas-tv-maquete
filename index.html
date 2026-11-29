@@ -533,7 +533,7 @@ class Component extends DCLogic {
       const on = acesos.has(idx);
       return { d: f.d, cor: on ? acesos.get(idx) : f.base, largura: on ? 1.4 : 1, opacidade: on ? 0.8 : 0.36 };
     });
-    const pulsos = !anim ? [] : g.pulsosBase.map((p) => ({ d: p.d, classe: 'pulso', cor: '#dfe4ff', largura: 1.8, dur: p.dur, atraso: p.atraso }))
+    const pulsos = !anim ? [] : []
       .concat(g.pulsosRota.filter((p) => acesos.has(p.i)).map((p) => ({ d: p.d, classe: 'rota', cor: acesos.get(p.i), largura: 2.6, dur: p.dur, atraso: p.atraso })));
     const chipNomes = ['ikv360.oportunidades', 'ikv360.contratos', 'inhire.vagas', 'github.prs', 'm365.email', 'm365.agenda', 'web.busca', 'estudio.slide', 'estudio.revisao', 'planilha.editar', 'agente.executar', 'rdstation.leads', 'laborfit.exames', 'documento.gerar'];
     const chipSeg = [0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5];
