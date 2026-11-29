@@ -116,18 +116,18 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 </div>
 <sc-for list="{{alvos}}" as="a" hint-placeholder-count="3">
 <div class="{{a.classe}}" style="position: absolute; left: 0; top: 0; width: 1060px; height: 100%; pointer-events: none">
-<div style="position: absolute; left: {{a.x}}px; top: {{a.y}}px; width: {{a.len}}px; height: 1.5px; background: #f4f4f1; opacity: 0.85; transform-origin: 0 50%; transform: rotate({{a.ang}}deg); z-index: 2"></div>
+<div style="position: absolute; left: {{a.x}}px; top: {{a.y}}px; width: {{a.len}}px; height: 1.5px; background: {{a.cor}}; opacity: 0.85; transform-origin: 0 50%; transform: rotate({{a.ang}}deg); z-index: 2"></div>
 <div style="position: absolute; left: {{a.x}}px; top: {{a.y}}px; width: 0; height: 0; z-index: 3">
-<span class="mira" style="position: absolute; left: -15px; top: -15px; width: 26px; height: 26px; border: 2px solid #f4f4f1; border-radius: 50%"></span>
-<span class="miraOnda" style="position: absolute; left: -15px; top: -15px; width: 26px; height: 26px; border: 1.5px solid #f4f4f1; border-radius: 50%"></span>
+<span class="mira" style="position: absolute; left: -15px; top: -15px; width: 26px; height: 26px; border: 2px solid {{a.cor}}; border-radius: 50%"></span>
+<span class="miraOnda" style="position: absolute; left: -15px; top: -15px; width: 26px; height: 26px; border: 1.5px solid {{a.cor}}; border-radius: 50%"></span>
 <span style="position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #ffffff"></span>
-<span style="position: absolute; left: -22px; top: -1px; width: 8px; height: 2px; background: #f4f4f1"></span>
-<span style="position: absolute; left: 14px; top: -1px; width: 8px; height: 2px; background: #f4f4f1"></span>
-<span style="position: absolute; left: -1px; top: -22px; width: 2px; height: 8px; background: #f4f4f1"></span>
-<span style="position: absolute; left: -1px; top: 14px; width: 2px; height: 8px; background: #f4f4f1"></span>
+<span style="position: absolute; left: -22px; top: -1px; width: 8px; height: 2px; background: {{a.cor}}"></span>
+<span style="position: absolute; left: 14px; top: -1px; width: 8px; height: 2px; background: {{a.cor}}"></span>
+<span style="position: absolute; left: -1px; top: -22px; width: 2px; height: 8px; background: {{a.cor}}"></span>
+<span style="position: absolute; left: -1px; top: 14px; width: 2px; height: 8px; background: {{a.cor}}"></span>
 </div>
-<div style="position: absolute; left: {{a.bx}}px; top: {{a.by}}px; z-index: 3; border: 1.5px solid #f4f4f1; background: rgba(11,12,20,.86); padding: 8px 12px; width: 330px; height: 56px; box-sizing: border-box; justify-content: center; overflow: hidden; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; box-shadow: 0 0 24px rgba(122,140,255,.25)">
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; overflow: hidden; text-overflow: ellipsis; font-weight: 700; letter-spacing: 0.04em; color: #ffffff"><span style="color: #7a8cff">{{a.tipo}}</span> | {{a.l1}}</span>
+<div style="position: absolute; left: {{a.bx}}px; top: {{a.by}}px; z-index: 3; border: 1.5px solid {{a.cor}}; background: rgba(11,12,20,.86); padding: 8px 12px; width: 330px; height: 56px; box-sizing: border-box; justify-content: center; overflow: hidden; display: flex; flex-direction: column; gap: 3px; white-space: nowrap; box-shadow: 0 0 26px {{a.cor}}55">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; overflow: hidden; text-overflow: ellipsis; font-weight: 700; letter-spacing: 0.04em; color: #ffffff"><span style="color: {{a.cor}}">{{a.tipo}}</span> | {{a.l1}}</span>
 <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; overflow: hidden; text-overflow: ellipsis; color: #c7cdff">{{a.l2}}</span>
 </div>
 </div>
@@ -149,7 +149,7 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 <span style="font-size: 17px">Assuntos <span class="rotulo">24 h</span></span>
 <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
 <sc-for list="{{assuntos}}" as="a" hint-placeholder-count="6">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 140px; white-space: nowrap; overflow: hidden; color: #d3d7e0">{{a.nome}}</span><div style="flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08)"><div style="width: {{a.pct}}%; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #4d63f0, #7a8cff)"></div></div><span style="width: 34px; text-align: right">{{a.qtd}}</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 140px; white-space: nowrap; overflow: hidden; color: #d3d7e0">{{a.nome}}</span><div style="flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08)"><div style="width: {{a.pct}}%; height: 8px; border-radius: 4px; background: {{a.cor}}"></div></div><span style="width: 34px; text-align: right">{{a.qtd}}</span></div>
 </sc-for>
 </div>
 </section>
@@ -166,8 +166,8 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
 <span style="font-size: 17px">Modelos</span>
 <span><span style="color: #7a8cff">●</span> Haiku · conversa <span style="float: right">71%</span></span>
-<span><span style="color: #4d63f0">●</span> Luna · páginas <span style="float: right">22%</span></span>
-<span><span style="color: #f4f4f1">●</span> Sonnet · escalada <span style="float: right">7%</span></span>
+<span><span style="color: #3ee6d1">●</span> Luna · páginas <span style="float: right">22%</span></span>
+<span><span style="color: #f5b445">●</span> Sonnet · escalada <span style="float: right">7%</span></span>
 </div>
 </section>
 
@@ -177,7 +177,7 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 <sc-for list="{{numeros}}" as="n" hint-placeholder-count="6">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px">
 <div style="display: flex; flex-direction: column"><span style="font-size: 22px; line-height: 1.1">{{n.valor}}<span style="font-size: 12px; color: #a7adbb"> {{n.unidade}}</span></span><span style="font-size: 12px; color: #a7adbb">{{n.rotulo}}</span></div>
-<svg width="46" height="18" viewBox="0 0 46 18" aria-hidden="true"><polyline points="{{n.linha}}" stroke="#d3d7e0" stroke-width="1.4" fill="none"></polyline></svg>
+<svg width="46" height="18" viewBox="0 0 46 18" aria-hidden="true"><polyline points="{{n.linha}}" stroke="{{n.cor}}" stroke-width="1.6" fill="none"></polyline></svg>
 </div>
 </sc-for>
 </div>
@@ -215,12 +215,12 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 </section>
 
 <section class="vidro" style="grid-column: span 2; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">Fluxo de tokens <span class="rotulo">30 min · <span style="color: #7a8cff">conversa</span> · <span style="color: #4d63f0">páginas</span> · <span style="color: #f4f4f1">agentes</span></span></span><span style="font-size: 18px">1,24 M<span class="rotulo"> /min</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px">Fluxo de tokens <span class="rotulo">30 min · <span style="color: #7a8cff">conversa</span> · <span style="color: #3ee6d1">páginas</span> · <span style="color: #f5b445">agentes</span></span></span><span style="font-size: 18px">1,24 M<span class="rotulo"> /min</span></span></div>
 <div style="flex: 1; min-height: 0; overflow: hidden; position: relative">
 <svg class="corrida" width="200%" height="100%" viewBox="0 0 1068 150" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0" aria-hidden="true">
 <path d="{{tok1}}" stroke="#7a8cff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok1}}" transform="translate(534 0)" stroke="#7a8cff" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
-<path d="{{tok2}}" stroke="#4d63f0" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok2}}" transform="translate(534 0)" stroke="#4d63f0" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
-<path d="{{tok3}}" stroke="#f4f4f1" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok3}}" transform="translate(534 0)" stroke="#f4f4f1" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{tok2}}" stroke="#3ee6d1" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok2}}" transform="translate(534 0)" stroke="#3ee6d1" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path d="{{tok3}}" stroke="#f5b445" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path><path d="{{tok3}}" transform="translate(534 0)" stroke="#f5b445" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"></path>
 </svg>
 </div>
 </section>
@@ -243,7 +243,7 @@ html,body{margin:0;height:100%;background:#0b0c14;overflow:hidden}
 </div>
 </section>
 
-<section style="border-radius: 26px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; background: linear-gradient(165deg, rgba(27,47,184,.92) 0%, rgba(39,66,232,.9) 55%, rgba(122,140,255,.9) 100%); border: 1px solid rgba(255,255,255,.14)">
+<section style="border-radius: 26px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; background: linear-gradient(165deg, rgba(58,48,170,.92) 0%, rgba(140,80,220,.9) 55%, rgba(255,122,182,.88) 100%); border: 1px solid rgba(255,255,255,.14)">
 <span style="font-size: 17px">Tempo de resposta <span style="color: #dfe4ff; font-size: 14px">mediana</span></span>
 <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 46px; line-height: 1">2,4</span><span style="font-size: 18px; color: #dfe4ff">s</span><span style="margin-left: auto; font-size: 13px; color: #dfe4ff; text-align: right">p95 6,1 s<br>65% abaixo de 2 s</span></div>
 <div style="flex: 1; min-height: 0">
@@ -336,7 +336,7 @@ class Component extends DCLogic {
     let s = 7;
     const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
     const cx = 545, cy = 335;
-    const cores = ['#7a8cff', '#4d63f0', '#a3afff', '#c7cdff', '#7a8cff', '#f4f4f1', '#4d63f0', '#a3afff'];
+    const cores = ['#7a8cff', '#3ee6d1', '#9b8cff', '#5aa9ff', '#4d63f0', '#f5b445', '#ff7ab6', '#5ee3a1'];
     const fios = [];
     const N = 150;
     for (let i = 0; i < N; i++) {
@@ -386,10 +386,10 @@ class Component extends DCLogic {
       const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
       const longo = i % 5 === 0, r1 = longo ? 58 : 63, r2 = 72;
       const f = i / 60;
-      const cor = f < 0.71 ? '#7a8cff' : f < 0.93 ? '#4d63f0' : '#f4f4f1';
+      const cor = f < 0.71 ? '#7a8cff' : f < 0.93 ? '#3ee6d1' : '#f5b445';
       medidor.push({ x1: (r1 * Math.cos(a)).toFixed(1), y1: (r1 * Math.sin(a)).toFixed(1), x2: (r2 * Math.cos(a)).toFixed(1), y2: (r2 * Math.sin(a)).toFixed(1), cor });
     }
-    const spaces = [['Comercial', 412, '#7a8cff'], ['Diretoria', 188, '#f4f4f1'], ['RH', 156, '#4d63f0'], ['Tecnologia', 141, '#a3afff'], ['Financeiro', 120, '#c7cdff'], ['Marketing', 98, '#7a8cff'], ['Operações', 84, '#4d63f0'], ['Jurídico', 52, '#a3afff'], ['CTC Geral', 33, '#c7cdff']];
+    const spaces = [['Comercial', 412, '#7a8cff'], ['Diretoria', 188, '#f5b445'], ['RH', 156, '#ff7ab6'], ['Tecnologia', 141, '#3ee6d1'], ['Financeiro', 120, '#5ee3a1'], ['Marketing', 98, '#ff9f5a'], ['Operações', 84, '#5aa9ff'], ['Jurídico', 52, '#9b8cff'], ['CTC Geral', 33, '#c7cdff']];
     const maxS = 412, fatias = [];
     spaces.forEach((sp, i) => {
       const a0 = (i / spaces.length) * Math.PI * 2 - Math.PI / 2 + 0.03;
@@ -471,7 +471,8 @@ class Component extends DCLogic {
     ];
     const ta = tiposAlvo[Math.floor(Math.random() * tiposAlvo.length)];
     const angA = Math.random() * Math.PI * 2, raioA = 0.5 + Math.random() * 0.42;
-    const alvo = { tipo: ta[0], l1: ta[1](), l2: ta[2](), ang: angA, raio: raioA };
+    const corTipo = { 'MENSAGEM': '#7a8cff', 'ARTEFATO': '#3ee6d1', 'APRESENTAÇÃO': '#f5b445', 'BRAIN': '#ff7ab6', 'FERRAMENTA': '#5ee3a1', 'INTEGRAÇÃO': '#ff9f5a' };
+    const alvo = { tipo: ta[0], cor: corTipo[ta[0]], l1: ta[1](), l2: ta[2](), ang: angA, raio: raioA };
     this.proxAlvo = alvo;
     const e = estados[Math.floor(Math.random() * estados.length)];
     const d = new Date();
@@ -490,14 +491,14 @@ class Component extends DCLogic {
     const sp = ['Comercial', 'RH', 'Tecnologia', 'Financeiro', 'Diretoria', 'Diretoria', 'Marketing', 'Operações'];
     const assuntosN = ['pipeline de vendas', 'recrutamento', 'código e projetos', 'contratos', 'pesquisa de mercado', 'apresentações', 'campanhas', 'saúde ocupacional'];
     const agora = Date.now();
-    const acesos = new Set();
-    (this.state.slots || []).forEach((sl) => { if (sl && anim && agora - sl.criado < 2600) { [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].forEach((d) => acesos.add((sl.fio + d + g.fios.length) % g.fios.length)); } });
+    const acesos = new Map();
+    (this.state.slots || []).forEach((sl) => { if (sl && anim && agora - sl.criado < 2600) { [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].forEach((d) => acesos.set((sl.fio + d + g.fios.length) % g.fios.length, sl.cor || '#f4f4f1')); } });
     const fios = g.fios.map((f, idx) => {
       const on = acesos.has(idx);
-      return { d: f.d, cor: on ? '#f4f4f1' : f.base, largura: on ? 1.4 : 1, opacidade: on ? 0.8 : 0.36 };
+      return { d: f.d, cor: on ? acesos.get(idx) : f.base, largura: on ? 1.4 : 1, opacidade: on ? 0.8 : 0.36 };
     });
     const pulsos = !anim ? [] : g.pulsosBase.map((p) => ({ d: p.d, classe: 'pulso', cor: '#dfe4ff', largura: 1.8, dur: p.dur, atraso: p.atraso }))
-      .concat(g.pulsosRota.filter((p) => acesos.has(p.i)).map((p) => ({ d: p.d, classe: 'rota', cor: '#ffffff', largura: 2.6, dur: p.dur, atraso: p.atraso })));
+      .concat(g.pulsosRota.filter((p) => acesos.has(p.i)).map((p) => ({ d: p.d, classe: 'rota', cor: acesos.get(p.i), largura: 2.6, dur: p.dur, atraso: p.atraso })));
     const chipNomes = ['ikv360.oportunidades', 'ikv360.contratos', 'inhire.vagas', 'github.prs', 'm365.email', 'm365.agenda', 'web.busca', 'estudio.slide', 'estudio.revisao', 'planilha.editar', 'agente.executar', 'rdstation.leads', 'laborfit.exames', 'documento.gerar'];
     const chipSeg = [0, 0, 1, 2, 3, 3, 4, 5, 5, 3, 6, 6, 7, 5];
     const chips = chipNomes.map((n, i) => {
@@ -524,18 +525,18 @@ class Component extends DCLogic {
       bx = Math.max(20, Math.min(1060 - caixaW - 10, bx));
       const by = Math.max(70, Math.min(940, ay - 80 * (ay >= 514 ? -1 : 1) - 28));
       const lx2 = dirx > 0 ? bx : bx + caixaW, ly2 = by + 28;
-      return { tipo: al.tipo, l1: al.l1, l2: al.l2, classe: al.v % 2 ? 'pisB' : 'pisA', x: ax.toFixed(1), y: ay.toFixed(1), bx: bx.toFixed(1), by: by.toFixed(1), len: Math.hypot(lx2 - ax, ly2 - ay).toFixed(1), ang: (Math.atan2(ly2 - ay, lx2 - ax) * 180 / Math.PI).toFixed(1) };
+      return { cor: al.cor || '#f4f4f1', tipo: al.tipo, l1: al.l1, l2: al.l2, classe: al.v % 2 ? 'pisB' : 'pisA', x: ax.toFixed(1), y: ay.toFixed(1), bx: bx.toFixed(1), by: by.toFixed(1), len: Math.hypot(lx2 - ax, ly2 - ay).toFixed(1), ang: (Math.atan2(ly2 - ay, lx2 - ax) * 180 / Math.PI).toFixed(1) };
     };
     const alvos = anim ? (this.state.slots || []).filter((sl) => sl && sl.px != null).map(geo) : [];
-    const lista = (it) => { const m = Math.max.apply(null, it.map((x) => x[1])); return it.map((x) => ({ nome: x[0], qtd: x[1], pct: Math.round((x[1] / m) * 100) })); };
+    const lista = (it) => { const m = Math.max.apply(null, it.map((x) => x[1])); return it.map((x, i) => ({ nome: x[0], qtd: x[1], pct: Math.round((x[1] / m) * 100), cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][i % 6] })); };
     const ferr = [['consultar CRM', 402, 488], ['gerar apresentação', 96, 141], ['buscar na web', 150, 133], ['rodar agente', 61, 96], ['editar planilha', 70, 91], ['ler e-mail', 88, 74]];
     const maxF = 500;
     const halteres = ferr.map((f) => {
       const o = (f[1] / maxF) * 100, h = (f[2] / maxF) * 100;
       const dlt = Math.round(((f[2] - f[1]) / f[1]) * 100);
-      return { nome: f[0], ontem: o.toFixed(1), hoje: h.toFixed(1), min: Math.min(o, h).toFixed(1), vao: Math.abs(h - o).toFixed(1), delta: (dlt > 0 ? '+' : '') + dlt + '%', cor: dlt >= 0 ? '#7a8cff' : '#c7cdff' };
+      return { nome: f[0], ontem: o.toFixed(1), hoje: h.toFixed(1), min: Math.min(o, h).toFixed(1), vao: Math.abs(h - o).toFixed(1), delta: (dlt > 0 ? '+' : '') + dlt + '%', cor: dlt >= 0 ? '#5ee3a1' : '#ff7ab6' };
     });
-    const tipos = [['#7a8cff', 'rgba(122,140,255,.16)'], ['#f4f4f1', 'rgba(244,244,241,.14)'], ['#c7cdff', 'rgba(39,66,232,.24)']];
+    const tipos = [['#5ee3a1', 'rgba(94,227,161,.14)'], ['#f5b445', 'rgba(245,180,69,.16)'], ['#ff7ab6', 'rgba(255,122,182,.16)']];
     const eventos = this.state.eventos.map((e) => {
       const escalada = e.tipo === 1 || e.ferramenta.indexOf('escalada') >= 0;
       const paginas = !escalada && (e.ferramenta.indexOf('estudio') >= 0 || e.ferramenta.indexOf('documento') >= 0);
@@ -543,12 +544,12 @@ class Component extends DCLogic {
       return { hora: e.hora.slice(0, 5), ferramenta: e.ferramenta, estado: e.estado === 'Sonnet' ? 'escalada' : e.estado, cor: tipos[e.tipo][0], fundo: tipos[e.tipo][1], modelo, anthropic: !paginas, openai: paginas };
     });
     const numeros = [
-      { valor: '2,4', unidade: 's', rotulo: '1ª resposta p50', linha: g.linhas[0] },
-      { valor: '6,1', unidade: 's', rotulo: '1ª resposta p95', linha: g.linhas[1] },
-      { valor: '68', unidade: '%', rotulo: 'acerto do cache', linha: g.linhas[2] },
-      { valor: '31', unidade: '', rotulo: 'escaladas', linha: g.linhas[3] },
-      { valor: '1.902', unidade: '', rotulo: 'dados mascarados', linha: g.linhas[4] },
-      { valor: '18', unidade: '', rotulo: 'apresentações hoje', linha: g.linhas[5] }
+      { valor: '2,4', unidade: 's', rotulo: '1ª resposta p50', linha: g.linhas[0], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][0] },
+      { valor: '6,1', unidade: 's', rotulo: '1ª resposta p95', linha: g.linhas[1], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][1] },
+      { valor: '68', unidade: '%', rotulo: 'acerto do cache', linha: g.linhas[2], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][2] },
+      { valor: '31', unidade: '', rotulo: 'escaladas', linha: g.linhas[3], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][3] },
+      { valor: '1.902', unidade: '', rotulo: 'dados mascarados', linha: g.linhas[4], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][4] },
+      { valor: '18', unidade: '', rotulo: 'apresentações hoje', linha: g.linhas[5], cor: ['#7a8cff', '#3ee6d1', '#f5b445', '#ff7ab6', '#5ee3a1', '#ff9f5a'][5] }
     ];
     const maxB = Math.max.apply(null, this.state.batimento);
     const a = this.state.agora, p2 = (n) => String(n).padStart(2, '0');
@@ -561,7 +562,7 @@ class Component extends DCLogic {
       alvos, chips, pontas, fios, pulsos, eventos, numeros, halteres,
       espinhos: g.espinhos, pontos: g.pontos, medidor: g.medidor, fatias: g.fatias, topSpaces: g.topSpaces,
       pareto: g.pareto, paretoLinha: g.paretoLinha, tokbar: g.tokbar, tok1: g.tok1, tok2: g.tok2, tok3: g.tok3,
-      batimento: this.state.batimento.map((v, i) => ({ h: v, cor: i === 59 ? '#f4f4f1' : v / maxB > 0.8 ? '#7a8cff' : 'rgba(255,255,255,.18)' })),
+      batimento: this.state.batimento.map((v, i) => ({ h: v, cor: i === 59 ? '#f4f4f1' : v / maxB > 0.8 ? '#3ee6d1' : v / maxB > 0.55 ? 'rgba(122,140,255,.7)' : 'rgba(255,255,255,.16)' })),
       destaque: { ferramenta: chipNomes[at], nome: nomes[this.state.integ], qtd: this.state.qtd[this.state.integ].toLocaleString("pt-BR"), space: sp[this.state.integ], assunto: assuntosN[this.state.integ] },
       assuntos: lista([['pipeline de vendas', 312], ['contratos', 204], ['recrutamento', 156], ['apresentações', 141], ['código e projetos', 98], ['marketing', 77]])
     };
