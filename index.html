@@ -51,6 +51,12 @@ a{color:#7a8cff}a:hover{color:#c7cdff}
 <style>
 html,body{margin:0;height:100%;background:#06070c;overflow:hidden}
 #raiz{position:absolute;width:1920px;height:1080px;transform-origin:0 0}
+html.leve *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}
+html.leve .vidro{background:linear-gradient(160deg,rgba(40,44,58,.92),rgba(14,16,24,.96))!important}
+html.leve .pilula{background:rgba(24,26,36,.95)!important}
+html.leve .giro,html.leve .giroLento,html.leve .corrida{will-change:transform}
+html.leve .deriva,html.leve .cintila,html.leve .neuronio,html.leve .ondaTri,html.leve .ondaPonto,html.leve .varre,html.leve .mira,html.leve .miraOnda,html.leve .pisca{animation:none!important}
+html.leve .agulha,html.leve .agulha line,html.leve .agulha circle,html.leve .fio{transition:none!important}
 </style>
 <script src="https://unpkg.com/idiomorph@0.3.0/dist/idiomorph.js"></script>
 </head>
@@ -315,11 +321,24 @@ function montar(no, esc0) {
   if (VAZIOS.has(tag)) return '<' + tag + attrs + '>';
   return '<' + tag + attrs + '>' + filhos(esc0) + '</' + tag + '>';
 }
+// Modo leve para navegador de TV (LG webOS, Samsung Tizen etc.): sem desfoque, menos redesenho.
+// ?leve força o modo leve em qualquer tela; ?completo força o modo completo.
+const LEVE = /[?&]completo/.test(location.search) ? false
+  : (/[?&]leve/.test(location.search) || /Web0S|webOS|SmartTV|SMART-TV|NetCast|Tizen|HbbTV|LG Browser|BRAVIA|AFT/i.test(navigator.userAgent));
+if (LEVE) document.documentElement.classList.add('leve');
 let pendente = false;
-function agendar() { if (pendente) return; pendente = true; requestAnimationFrame(desenhar); }
+let ultimo = 0;
+function agendar() {
+  if (pendente) return;
+  pendente = true;
+  if (!LEVE) { requestAnimationFrame(desenhar); return; }
+  const espera = Math.max(0, ultimo + 1500 - performance.now());
+  setTimeout(() => requestAnimationFrame(desenhar), espera);
+}
 let comp, raizModelo;
 function desenhar() {
   pendente = false;
+  ultimo = performance.now();
   const vals = comp.renderVals();
   const html = Array.from(raizModelo.childNodes).map((c) => montar(c, vals)).join('');
   const alvo = document.getElementById('raiz');
